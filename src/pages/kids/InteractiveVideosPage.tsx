@@ -12,6 +12,7 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
 }) => {
   const [activeVideo, setActiveVideo] = useState(KIDS_VIDEOS[0])
   const [isPlayingVideo, setIsPlayingVideo] = useState(false)
+  const [isMobileFullscreen, setIsMobileFullscreen] = useState(false)
 
   return (
     <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-28">
@@ -33,17 +34,44 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
       <main className="flex flex-col gap-section px-page-margin pt-gutter-lg">
         {/* Active Video Player Frame */}
         <section className="rounded-xl bg-surface-container p-gutter-md shadow-sm flex flex-col gap-gutter-md">
-          <div className="w-full aspect-video rounded-lg bg-gradient-to-br from-kids-mint to-kids-yellow overflow-hidden flex flex-col items-center justify-center gap-gutter-sm relative">
+          <div
+            className={
+              isMobileFullscreen
+                ? 'fixed inset-0 z-50 bg-black flex flex-col items-center justify-center'
+                : 'w-full aspect-video rounded-lg bg-gradient-to-br from-kids-mint to-kids-yellow overflow-hidden flex flex-col items-center justify-center gap-gutter-sm relative'
+            }
+          >
             {isPlayingVideo && activeVideo.videoUrl ? (
-              <video
-                key={activeVideo.videoUrl}
-                src={activeVideo.videoUrl}
-                poster={activeVideo.coverImage}
-                controls
-                autoPlay
-                playsInline
-                className="w-full h-full object-cover bg-black"
-              />
+              <>
+                <video
+                  key={activeVideo.videoUrl}
+                  src={activeVideo.videoUrl}
+                  poster={activeVideo.coverImage}
+                  controls
+                  autoPlay
+                  playsInline
+                  className={
+                    isMobileFullscreen
+                      ? 'w-full h-full object-contain bg-black'
+                      : 'w-full h-full object-cover [&:fullscreen]:object-contain bg-black'
+                  }
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsMobileFullscreen((prev) => !prev)}
+                  aria-label={
+                    isMobileFullscreen
+                      ? 'Exit mobile fullscreen'
+                      : 'Mobile fullscreen'
+                  }
+                  className="absolute top-3 right-3 z-50 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 cursor-pointer"
+                >
+                  <MaterialIcon
+                    name={isMobileFullscreen ? 'fullscreen_exit' : 'fullscreen'}
+                    className="text-[20px]"
+                  />
+                </button>
+              </>
             ) : (
               <>
                 {activeVideo.coverImage && (

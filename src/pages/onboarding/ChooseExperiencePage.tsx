@@ -21,6 +21,27 @@ export const ChooseExperiencePage: React.FC<ChooseExperiencePageProps> = ({
         </p>
       </header>
 
+      {/* Dual-Experience Toggle */}
+      <section
+        aria-label="Switch experience"
+        className="flex items-center justify-between gap-gutter-sm bg-surface-container rounded-full p-gutter-xs shadow-sm mt-gutter-lg"
+      >
+        <button
+          type="button"
+          onClick={() => onNavigate('/music')}
+          className="flex-1 text-center py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer hover:opacity-95"
+        >
+          Original &amp; Relaxing
+        </button>
+        <button
+          type="button"
+          onClick={() => onNavigate('/kids')}
+          className="flex-1 text-center py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-label text-label-md hover:text-primary cursor-pointer"
+        >
+          Kids &amp; Activities
+        </button>
+      </section>
+
       <section className="flex flex-col gap-gutter-lg my-auto py-gutter-lg">
         {/* Original & Relaxing Card */}
         <button

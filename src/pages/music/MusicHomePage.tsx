@@ -39,23 +39,6 @@ export const MusicHomePage: React.FC<MusicHomePageProps> = ({ onNavigate }) => {
       </header>
 
       <main className="flex flex-col gap-section px-page-margin">
-        {/* Dual-Experience Toggle */}
-        <section
-          aria-label="Switch experience"
-          className="flex items-center justify-between gap-gutter-sm bg-surface-container rounded-full p-gutter-xs shadow-sm"
-        >
-          <span className="flex-1 text-center py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-md">
-            Original &amp; Relaxing
-          </span>
-          <button
-            type="button"
-            onClick={() => onNavigate('/kids')}
-            className="flex-1 text-center py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-label text-label-md hover:text-on-surface cursor-pointer"
-          >
-            Kids &amp; Activities
-          </button>
-        </section>
-
         {/* 24/7 Radio Player Card */}
         <section>
           <button

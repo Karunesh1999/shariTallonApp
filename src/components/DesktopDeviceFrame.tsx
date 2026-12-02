@@ -80,6 +80,8 @@ export const DesktopDeviceFrame: React.FC<DesktopDeviceFrameProps> = ({ children
               ref={iframeRef}
               src={initialPath}
               title="Mobile App Preview"
+              allow="fullscreen; autoplay"
+              allowFullScreen
               className="w-full h-full border-0 select-auto bg-[var(--background)] no-scrollbar"
               style={{
                 colorScheme: 'light',

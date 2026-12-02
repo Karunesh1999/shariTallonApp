@@ -39,23 +39,6 @@ export const KidsHomePage: React.FC<KidsHomePageProps> = ({ onNavigate }) => {
       </header>
 
       <main className="flex flex-col gap-section px-page-margin">
-        {/* Experience Switcher */}
-        <section
-          aria-label="Switch experience"
-          className="flex items-center justify-between gap-gutter-sm bg-surface-container rounded-full p-gutter-xs shadow-sm"
-        >
-          <button
-            type="button"
-            onClick={() => onNavigate('/music')}
-            className="flex-1 text-center py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-label text-label-md hover:text-on-surface cursor-pointer"
-          >
-            Original &amp; Relaxing
-          </button>
-          <span className="flex-1 text-center py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-md">
-            Kids &amp; Activities
-          </span>
-        </section>
-
         {/* Age Selection Chips */}
         <div className="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs no-scrollbar">
           {AGE_GROUPS.map((group) => {
