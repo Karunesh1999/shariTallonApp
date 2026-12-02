@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
 import type { KidsAgeGroup, PlaylistItem, TrackItem } from '../types'
 import { ALL_TRACKS, DEFAULT_PLAYLISTS } from '../data/musicData'
 import { AppContext } from './useAppState'
@@ -6,26 +6,30 @@ import { AppContext } from './useAppState'
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentTrack, setCurrentTrack] = useState<TrackItem>(ALL_TRACKS[0])
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
-  const [progressSec, setProgressSec] = useState<number>(8)
+  const [progressSec, setProgressSec] = useState<number>(0)
   const [isRadioActive, setIsRadioActive] = useState<boolean>(true)
   const [radioChannelId, setRadioChannelId] = useState<string>('solo-piano')
-  const [likedTrackIds, setLikedTrackIds] = useState<string[]>(['rain-and-sunshine', 'evening-sanctuary'])
+  const [likedTrackIds, setLikedTrackIds] = useState<string[]>([
+    'rain-and-sunshine',
+    'evening-sanctuary',
+  ])
   const [playlists, setPlaylists] = useState<PlaylistItem[]>(DEFAULT_PLAYLISTS)
   const [ageGroup, setAgeGroup] = useState<KidsAgeGroup>('1-3')
   const [sleepTimerMin, setSleepTimerMin] = useState<number | null>(null)
 
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
   useEffect(() => {
-    if (!isPlaying) return
-    const timer = window.setInterval(() => {
-      setProgressSec((prev) => {
-        if (prev + 1 >= currentTrack.durationSec) {
-          return 0
-        }
-        return prev + 1
+    const audio = audioRef.current
+    if (!audio) return
+    if (isPlaying) {
+      void audio.play().catch(() => {
+        setIsPlaying(false)
       })
-    }, 1000)
-    return () => window.clearInterval(timer)
-  }, [isPlaying, currentTrack.durationSec])
+    } else {
+      audio.pause()
+    }
+  }, [isPlaying, currentTrack.audioUrl])
 
   const playTrack = useCallback((track: TrackItem) => {
     setCurrentTrack(track)
@@ -54,13 +58,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsPlaying(true)
   }, [currentTrack.id])
 
-  const seekTo = useCallback((sec: number) => {
-    setProgressSec(Math.max(0, Math.min(sec, currentTrack.durationSec)))
-  }, [currentTrack.durationSec])
+  const seekTo = useCallback(
+    (sec: number) => {
+      const clamped = Math.max(0, Math.min(sec, currentTrack.durationSec))
+      setProgressSec(clamped)
+      if (audioRef.current) {
+        audioRef.current.currentTime = clamped
+      }
+    },
+    [currentTrack.durationSec],
+  )
 
   const toggleLikeTrack = useCallback((trackId: string) => {
     setLikedTrackIds((prev) =>
-      prev.includes(trackId) ? prev.filter((id) => id !== trackId) : [...prev, trackId],
+      prev.includes(trackId)
+        ? prev.filter((id) => id !== trackId)
+        : [...prev, trackId],
     )
   }, [])
 
@@ -106,6 +119,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addPlaylist,
       }}
     >
+      <audio
+        ref={audioRef}
+        src={currentTrack.audioUrl}
+        onTimeUpdate={(e) =>
+          setProgressSec(Math.floor(e.currentTarget.currentTime))
+        }
+        onEnded={nextTrack}
+        preload="metadata"
+      />
       {children}
     </AppContext.Provider>
   )

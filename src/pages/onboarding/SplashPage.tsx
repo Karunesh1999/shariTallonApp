@@ -16,7 +16,7 @@ export const SplashPage: React.FC<SplashPageProps> = ({ onNavigate }) => {
   return (
     <main
       onClick={() => onNavigate('/choose')}
-      className="min-h-screen w-full max-w-[390px] mx-auto bg-gradient-to-b from-soft-lavender via-surface to-warm-pink flex flex-col items-center justify-between px-page-margin py-section cursor-pointer"
+      className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-soft-lavender via-surface to-warm-pink flex flex-col items-center justify-between px-page-margin py-section cursor-pointer"
     >
       <div className="w-full flex justify-end pt-gutter-sm">
         <span className="font-label text-label-sm text-primary">Official App</span>

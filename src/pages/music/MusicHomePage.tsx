@@ -16,7 +16,7 @@ export const MusicHomePage: React.FC<MusicHomePageProps> = ({ onNavigate }) => {
   const featuredAlbums = ALBUMS.slice(0, 2)
 
   return (
-    <div className="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-36">
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-36">
       {/* Top App Header */}
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <button
@@ -65,9 +65,6 @@ export const MusicHomePage: React.FC<MusicHomePageProps> = ({ onNavigate }) => {
           >
             <div className="flex items-start justify-between gap-gutter-md mb-gutter-md">
               <div className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-sm uppercase tracking-wider">
-                  Live Stream
-                </span>
                 <h2 className="font-headline text-headline-md">24/7 Radio Player</h2>
                 <p className="font-body text-body-sm opacity-90">
                   Live by Shari Tallon · Rain and Sunshine

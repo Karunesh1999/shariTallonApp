@@ -14,7 +14,7 @@ export const KidsHomePage: React.FC<KidsHomePageProps> = ({ onNavigate }) => {
   const activeAgeObj = AGE_GROUPS.find((a) => a.id === ageGroup) ?? AGE_GROUPS[0]
 
   return (
-    <div className="min-h-screen w-full max-w-[390px] mx-auto bg-gradient-to-b from-kids-mint via-surface to-surface flex flex-col relative pb-36">
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-kids-mint via-surface to-surface flex flex-col relative pb-36">
       {/* Kids Top Header */}
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <button

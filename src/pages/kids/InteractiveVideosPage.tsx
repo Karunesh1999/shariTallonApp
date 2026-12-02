@@ -14,7 +14,7 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
   const [isPlayingVideo, setIsPlayingVideo] = useState(false)
 
   return (
-    <div className="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-28">
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-28">
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md bg-kids-lavender">
         <button
           type="button"
@@ -34,30 +34,39 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
         {/* Active Video Player Frame */}
         <section className="rounded-xl bg-surface-container p-gutter-md shadow-sm flex flex-col gap-gutter-md">
           <div className="w-full aspect-video rounded-lg bg-gradient-to-br from-kids-mint to-kids-yellow overflow-hidden flex flex-col items-center justify-center gap-gutter-sm relative">
-            {activeVideo.coverImage && (
-              <img
-                src={activeVideo.coverImage}
-                alt={activeVideo.title}
-                className="absolute inset-0 w-full h-full object-cover"
+            {isPlayingVideo && activeVideo.videoUrl ? (
+              <video
+                key={activeVideo.videoUrl}
+                src={activeVideo.videoUrl}
+                poster={activeVideo.coverImage}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover bg-black"
               />
-            )}
-            <div className="absolute inset-0 bg-black/20" />
-            <button
-              type="button"
-              onClick={() => setIsPlayingVideo((prev) => !prev)}
-              aria-label={isPlayingVideo ? 'Pause video' : 'Play video'}
-              className="relative z-10 w-16 h-16 rounded-full bg-surface-container text-primary shadow-md flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
-            >
-              <MaterialIcon
-                name={isPlayingVideo ? 'pause' : 'play_arrow'}
-                className="text-[36px]"
-                filled
-              />
-            </button>
-            {isPlayingVideo && (
-              <span className="relative z-10 px-gutter-md py-0.5 rounded-full bg-surface-container/90 font-label text-label-sm text-on-surface">
-                Playing: {activeVideo.title}
-              </span>
+            ) : (
+              <>
+                {activeVideo.coverImage && (
+                  <img
+                    src={activeVideo.coverImage}
+                    alt={activeVideo.title}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                )}
+                <div className="absolute inset-0 bg-black/20" />
+                <button
+                  type="button"
+                  onClick={() => setIsPlayingVideo(true)}
+                  aria-label="Play video"
+                  className="relative z-10 w-16 h-16 rounded-full bg-surface-container text-primary shadow-md flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                >
+                  <MaterialIcon
+                    name="play_arrow"
+                    className="text-[36px]"
+                    filled
+                  />
+                </button>
+              </>
             )}
           </div>
           <div className="flex items-center justify-between">
@@ -83,7 +92,7 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
         <section className="flex flex-col gap-gutter-md">
           <h2 className="font-title text-title-md text-on-surface">Up Next</h2>
           <div className="flex flex-col gap-gutter-sm">
-            {KIDS_VIDEOS.slice(1).map((vid) => (
+            {KIDS_VIDEOS.filter((v) => v.id !== activeVideo.id).map((vid) => (
               <button
                 key={vid.id}
                 type="button"

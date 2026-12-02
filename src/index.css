@@ -142,6 +142,7 @@ body {
   margin: 0;
   background-color: #FAF9FC;
   color: #1F1A21;
+  overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }

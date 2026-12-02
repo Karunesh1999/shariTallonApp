@@ -49,6 +49,7 @@ export interface TrackItem {
   textClass: string
   albumId: string
   coverImage?: string
+  audioUrl?: string
   bandcampUrl?: string
 }
 
@@ -97,6 +98,7 @@ export interface KidsVideoItem {
   bgClass: string
   textClass: string
   coverImage?: string
+  videoUrl?: string
   youtubeUrl?: string
 }
 

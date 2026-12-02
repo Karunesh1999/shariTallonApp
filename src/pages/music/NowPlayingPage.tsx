@@ -42,7 +42,7 @@ export const NowPlayingPage: React.FC<NowPlayingPageProps> = ({ onNavigate }) =>
   }
 
   return (
-    <main className="min-h-screen w-full max-w-[390px] mx-auto bg-gradient-to-b from-primary-deep to-primary text-on-primary flex flex-col justify-between px-page-margin py-section">
+    <main className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-primary-deep to-primary text-on-primary flex flex-col justify-between px-page-margin py-section">
       {/* Top Controls */}
       <header className="flex items-center justify-between">
         <button
@@ -58,8 +58,8 @@ export const NowPlayingPage: React.FC<NowPlayingPageProps> = ({ onNavigate }) =>
       </header>
 
       {/* Circular Album Artwork */}
-      <section className="flex flex-col items-center text-center gap-section my-auto">
-        <div className="w-60 h-60 rounded-full bg-surface-container shadow-lg p-gutter-sm flex items-center justify-center">
+      <section className="flex flex-col items-center text-center gap-gutter-lg sm:gap-section my-auto">
+        <div className="w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-surface-container shadow-lg p-gutter-sm flex items-center justify-center">
           <div className="w-full h-full rounded-full bg-gradient-to-tr from-soft-lavender via-kids-mint to-warm-pink overflow-hidden flex flex-col items-center justify-center text-primary gap-gutter-xs">
             {currentTrack.coverImage ? (
               <img

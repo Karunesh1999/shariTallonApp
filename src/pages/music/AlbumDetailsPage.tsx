@@ -23,7 +23,7 @@ export const AlbumDetailsPage: React.FC<AlbumDetailsPageProps> = ({
     ALBUMS[0]
 
   return (
-    <div className="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-36">
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-36">
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <button
           type="button"
@@ -51,7 +51,7 @@ export const AlbumDetailsPage: React.FC<AlbumDetailsPageProps> = ({
       <main className="flex flex-col gap-section px-page-margin">
         {/* Album Hero */}
         <section className="flex flex-col items-center text-center gap-gutter-md">
-          <div className="w-44 h-44 rounded-xl bg-gradient-to-br from-soft-lavender to-warm-pink shadow-md flex flex-col items-center justify-center text-primary gap-gutter-xs overflow-hidden">
+          <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-xl bg-gradient-to-br from-soft-lavender to-warm-pink shadow-md flex flex-col items-center justify-center text-primary gap-gutter-xs overflow-hidden">
             {album.coverImage ? (
               <img
                 src={album.coverImage}

@@ -49,7 +49,7 @@ export const BookShariPage: React.FC<BookShariPageProps> = ({
   }
 
   return (
-    <div className="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-12">
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-12">
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <button
           type="button"

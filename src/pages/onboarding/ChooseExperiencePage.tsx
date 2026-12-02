@@ -11,7 +11,7 @@ export const ChooseExperiencePage: React.FC<ChooseExperiencePageProps> = ({
   onNavigate,
 }) => {
   return (
-    <main className="min-h-screen w-full max-w-[390px] mx-auto bg-gradient-to-b from-soft-lavender via-surface to-soft-lavender flex flex-col justify-between px-page-margin py-section">
+    <main className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-soft-lavender via-surface to-soft-lavender flex flex-col justify-between px-page-margin py-section">
       <header className="flex flex-col items-center text-center gap-gutter-xs pt-gutter-md">
         <h1 className="font-display text-display-lg-mobile text-primary text-balance">
           Shari Tallon Music

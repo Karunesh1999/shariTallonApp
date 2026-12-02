@@ -19,10 +19,10 @@ export const KidsBottomNav: React.FC<KidsBottomNavProps> = ({
   onNavigate,
 }) => {
   return (
-    <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30">
+    <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] sm:max-w-[480px] z-30">
       <nav
         aria-label="Kids navigation"
-        className="bg-surface-container border-t border-outline-variant/30 px-gutter-lg py-gutter-sm grid grid-cols-4 items-center"
+        className="bg-surface-container border-t border-outline-variant/30 px-gutter-lg pt-gutter-sm pb-[max(10px,env(safe-area-inset-bottom))] grid grid-cols-4 items-center"
       >
         {KIDS_NAV_ITEMS.map((item) => {
           const isActive = currentRoute === item.route

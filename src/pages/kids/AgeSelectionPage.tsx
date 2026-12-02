@@ -14,7 +14,7 @@ export const AgeSelectionPage: React.FC<AgeSelectionPageProps> = ({
   const { ageGroup, setAgeGroup } = useAppState()
 
   return (
-    <main className="min-h-screen w-full max-w-[390px] mx-auto bg-gradient-to-b from-kids-yellow via-surface to-kids-mint flex flex-col justify-between px-page-margin py-section">
+    <main className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-kids-yellow via-surface to-kids-mint flex flex-col justify-between px-page-margin py-section">
       <header className="flex items-center justify-between">
         <button
           type="button"

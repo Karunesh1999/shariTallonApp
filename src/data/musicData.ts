@@ -40,6 +40,7 @@ export const ALL_TRACKS: TrackItem[] = [
     textClass: 'text-primary',
     albumId: 'rain-and-sunshine-album',
     coverImage: sundaySerenadeImg,
+    audioUrl: '/media/audio/rain-and-sunshine.m4a',
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -55,6 +56,7 @@ export const ALL_TRACKS: TrackItem[] = [
     textClass: 'text-on-warm-pink',
     albumId: 'evening-sanctuary-album',
     coverImage: liveSundaySerenadeImg,
+    audioUrl: '/media/audio/gentle-healing-piano.m4a',
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -70,6 +72,7 @@ export const ALL_TRACKS: TrackItem[] = [
     textClass: 'text-primary',
     albumId: 'flute-meditations',
     coverImage: flutePerformanceImg,
+    audioUrl: '/media/audio/enchantee-flute-piano.m4a',
     bandcampUrl: 'https://sharitallon.bandcamp.com/album/the-flow',
   },
   {
@@ -85,6 +88,7 @@ export const ALL_TRACKS: TrackItem[] = [
     textClass: 'text-primary',
     albumId: 'quiet-horizons',
     coverImage: enchanteeImg,
+    audioUrl: '/media/audio/meadow-of-pink-roses.m4a',
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -100,6 +104,7 @@ export const ALL_TRACKS: TrackItem[] = [
     textClass: 'text-on-kids-mint',
     albumId: 'rain-and-sunshine-album',
     coverImage: flutePerformanceImg,
+    audioUrl: '/media/audio/circle-of-sound.m4a',
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -115,6 +120,7 @@ export const ALL_TRACKS: TrackItem[] = [
     textClass: 'text-on-warm-pink',
     albumId: 'rain-and-sunshine-album',
     coverImage: fathersWaltzImg,
+    audioUrl: '/media/audio/night-and-day.m4a',
     bandcampUrl: 'https://sharitallon.bandcamp.com/album/my-piano-and-me',
   },
   {
@@ -130,6 +136,7 @@ export const ALL_TRACKS: TrackItem[] = [
     textClass: 'text-primary',
     albumId: 'rain-and-sunshine-album',
     coverImage: shariLiveImg,
+    audioUrl: '/media/audio/joyful.m4a',
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -145,6 +152,7 @@ export const ALL_TRACKS: TrackItem[] = [
     textClass: 'text-primary',
     albumId: 'quiet-horizons',
     coverImage: flutePerformanceImg,
+    audioUrl: '/media/audio/journey.m4a',
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
 ]

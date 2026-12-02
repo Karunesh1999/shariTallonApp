@@ -34,7 +34,7 @@ export const SingAlongPage: React.FC<SingAlongPageProps> = ({
   const progressPct = ((activeLine + 1) / song.lyrics.length) * 100
 
   return (
-    <main className="min-h-screen w-full max-w-[390px] mx-auto bg-gradient-to-b from-kids-pink via-surface to-kids-yellow flex flex-col justify-between px-page-margin py-section">
+    <main className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-kids-pink via-surface to-kids-yellow flex flex-col justify-between px-page-margin py-section">
       <header className="flex items-center justify-between">
         <button
           type="button"

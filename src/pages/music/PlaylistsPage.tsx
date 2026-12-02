@@ -22,7 +22,7 @@ export const PlaylistsPage: React.FC<PlaylistsPageProps> = ({ onNavigate }) => {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-36">
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-36">
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <h1 className="font-headline text-headline-lg text-on-surface">Playlists</h1>
         <button

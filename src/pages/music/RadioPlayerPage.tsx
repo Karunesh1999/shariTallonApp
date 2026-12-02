@@ -29,7 +29,7 @@ export const RadioPlayerPage: React.FC<RadioPlayerPageProps> = ({ onNavigate }) 
   }
 
   return (
-    <div className="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-section">
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col justify-between px-page-margin py-section">
       <header className="flex items-center justify-between">
         <button
           type="button"
@@ -63,12 +63,12 @@ export const RadioPlayerPage: React.FC<RadioPlayerPageProps> = ({ onNavigate }) 
         {/* Live Radio Hero Card */}
         <section className="rounded-xl bg-gradient-to-br from-primary-deep to-primary text-on-primary p-section shadow-md flex flex-col items-center text-center gap-gutter-lg">
           <span className="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-primary font-label text-label-sm">
-            ON AIR · CONTINUOUS STREAM
+            ON AIR
           </span>
 
-          <div className="w-40 h-40 rounded-full bg-surface-container/20 flex items-center justify-center">
-            <div className="w-28 h-28 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
-              <MaterialIcon name="radio" className="text-[52px]" />
+          <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-surface-container/20 flex items-center justify-center">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
+              <MaterialIcon name="radio" className="text-[42px] sm:text-[52px]" />
             </div>
           </div>
 
@@ -152,12 +152,6 @@ export const RadioPlayerPage: React.FC<RadioPlayerPageProps> = ({ onNavigate }) 
           </div>
         </section>
       </main>
-
-      <footer className="text-center">
-        <p className="font-body text-body-sm text-on-surface-variant">
-          Curated 24/7 by Shari Tallon · Commercial-free
-        </p>
-      </footer>
     </div>
   )
 }
