@@ -1,5 +1,6 @@
 import React from 'react'
 import type { NavigateFn } from '../../types'
+import { ARTIST_IMAGES } from '../../data/musicData'
 import { MaterialIcon } from '../../components/ui/MaterialIcon'
 
 interface MusicLessonsPageProps {
@@ -27,12 +28,14 @@ export const MusicLessonsPage: React.FC<MusicLessonsPageProps> = ({
       </header>
 
       <main className="flex flex-col gap-gutter-lg px-page-margin">
-        {/* Studio Photo Placeholder */}
-        <section className="rounded-xl bg-soft-lavender p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
-          <div className="w-16 h-16 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
-            <MaterialIcon name="school" className="text-[32px]" />
-          </div>
-          <h2 className="font-headline text-headline-md text-on-soft-lavender">
+        {/* Studio Photo */}
+        <section className="rounded-xl bg-soft-lavender p-gutter-lg flex flex-col items-center text-center gap-gutter-sm overflow-hidden">
+          <img
+            src={ARTIST_IMAGES.musicLessons}
+            alt="Shari Tallon teaching music lessons"
+            className="w-full h-44 rounded-lg object-cover object-top shadow-sm"
+          />
+          <h2 className="font-headline text-headline-md text-on-soft-lavender pt-1">
             Studio &amp; Online Lessons
           </h2>
           <p className="font-body text-body-sm text-on-surface-variant">

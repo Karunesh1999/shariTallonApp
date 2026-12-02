@@ -48,8 +48,16 @@ export const AlbumsPage: React.FC<AlbumsPageProps> = ({ onNavigate }) => {
                 {featuredAlbum.subtitle}
               </p>
             </div>
-            <div className="w-20 h-20 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0 shadow-sm">
-              <MaterialIcon name={featuredAlbum.icon} className="text-[36px]" />
+            <div className="w-20 h-20 rounded-lg bg-surface-container overflow-hidden flex items-center justify-center text-primary shrink-0 shadow-sm">
+              {featuredAlbum.coverImage ? (
+                <img
+                  src={featuredAlbum.coverImage}
+                  alt={featuredAlbum.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <MaterialIcon name={featuredAlbum.icon} className="text-[36px]" />
+              )}
             </div>
           </button>
         </section>
@@ -66,9 +74,17 @@ export const AlbumsPage: React.FC<AlbumsPageProps> = ({ onNavigate }) => {
                 className="rounded-xl bg-surface-container p-gutter-md shadow-sm flex flex-col gap-gutter-sm text-left cursor-pointer hover:opacity-95"
               >
                 <div
-                  className={`w-full aspect-square rounded-lg ${album.bgClass} flex items-center justify-center ${album.textClass}`}
+                  className={`w-full aspect-square rounded-lg ${album.bgClass} overflow-hidden flex items-center justify-center ${album.textClass}`}
                 >
-                  <MaterialIcon name={album.icon} className="text-[36px]" />
+                  {album.coverImage ? (
+                    <img
+                      src={album.coverImage}
+                      alt={album.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <MaterialIcon name={album.icon} className="text-[36px]" />
+                  )}
                 </div>
                 <div className="flex flex-col">
                   <span className="font-body text-body-md text-on-surface">

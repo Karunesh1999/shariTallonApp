@@ -1,6 +1,7 @@
 import React from 'react'
 import type { NavigateFn } from '../../types'
-import { MaterialIcon } from '../../components/ui/MaterialIcon'
+import { ARTIST_IMAGES } from '../../data/musicData'
+import { KIDS_IMAGES } from '../../data/kidsData'
 
 interface ChooseExperiencePageProps {
   onNavigate: NavigateFn
@@ -38,8 +39,12 @@ export const ChooseExperiencePage: React.FC<ChooseExperiencePageProps> = ({
               24/7 radio, albums &amp; calm tracks
             </p>
           </div>
-          <div className="w-20 h-20 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary shadow-sm">
-            <MaterialIcon name="piano" className="text-[40px]" />
+          <div className="w-20 h-20 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-sm">
+            <img
+              src={ARTIST_IMAGES.livePerformance}
+              alt="Shari Tallon performing piano"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
         </button>
 
@@ -60,8 +65,12 @@ export const ChooseExperiencePage: React.FC<ChooseExperiencePageProps> = ({
               Sing-alongs, videos &amp; rhythm games
             </p>
           </div>
-          <div className="w-20 h-20 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary shadow-sm">
-            <MaterialIcon name="celebration" className="text-[40px]" />
+          <div className="w-20 h-20 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-sm">
+            <img
+              src={KIDS_IMAGES.rhythmBand}
+              alt="Kids music and rhythm play"
+              className="w-full h-full object-cover"
+            />
           </div>
         </button>
       </section>

@@ -60,11 +60,21 @@ export const NowPlayingPage: React.FC<NowPlayingPageProps> = ({ onNavigate }) =>
       {/* Circular Album Artwork */}
       <section className="flex flex-col items-center text-center gap-section my-auto">
         <div className="w-60 h-60 rounded-full bg-surface-container shadow-lg p-gutter-sm flex items-center justify-center">
-          <div className="w-full h-full rounded-full bg-gradient-to-tr from-soft-lavender via-kids-mint to-warm-pink flex flex-col items-center justify-center text-primary gap-gutter-xs">
-            <MaterialIcon name={currentTrack.icon} className="text-[64px]" />
-            <span className="font-label text-label-sm text-on-soft-lavender">
-              Original Artwork
-            </span>
+          <div className="w-full h-full rounded-full bg-gradient-to-tr from-soft-lavender via-kids-mint to-warm-pink overflow-hidden flex flex-col items-center justify-center text-primary gap-gutter-xs">
+            {currentTrack.coverImage ? (
+              <img
+                src={currentTrack.coverImage}
+                alt={currentTrack.title}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <>
+                <MaterialIcon name={currentTrack.icon} className="text-[64px]" />
+                <span className="font-label text-label-sm text-on-soft-lavender">
+                  Original Artwork
+                </span>
+              </>
+            )}
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import type { NavigateFn } from '../../types'
-import { AGE_GROUPS } from '../../data/kidsData'
+import { AGE_GROUPS, KIDS_IMAGES } from '../../data/kidsData'
 import { useAppState } from '../../context/useAppState'
 import { MaterialIcon } from '../../components/ui/MaterialIcon'
 import { KidsBottomNav } from '../../components/layout/KidsBottomNav'
@@ -104,8 +104,13 @@ export const KidsHomePage: React.FC<KidsHomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/kids/videos')}
               className="w-44 shrink-0 rounded-xl bg-surface-container p-gutter-sm shadow-sm flex flex-col gap-gutter-xs text-left cursor-pointer"
             >
-              <div className="w-full h-24 rounded-lg bg-kids-lavender flex items-center justify-center text-on-kids-lavender">
-                <span className="w-10 h-10 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
+              <div className="w-full h-24 rounded-lg bg-kids-lavender overflow-hidden relative flex items-center justify-center">
+                <img
+                  src={KIDS_IMAGES.rhythmBand}
+                  alt="Music and Videos"
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute w-10 h-10 rounded-full bg-surface-container/90 text-primary flex items-center justify-center shadow-sm">
                   <MaterialIcon name="play_arrow" className="text-[24px]" filled />
                 </span>
               </div>
@@ -122,8 +127,13 @@ export const KidsHomePage: React.FC<KidsHomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/kids/sing-along')}
               className="w-44 shrink-0 rounded-xl bg-surface-container p-gutter-sm shadow-sm flex flex-col gap-gutter-xs text-left cursor-pointer"
             >
-              <div className="w-full h-24 rounded-lg bg-kids-yellow flex items-center justify-center text-on-kids-yellow">
-                <span className="w-10 h-10 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
+              <div className="w-full h-24 rounded-lg bg-kids-yellow overflow-hidden relative flex items-center justify-center">
+                <img
+                  src={KIDS_IMAGES.preschool}
+                  alt="Sing Along Fun"
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute w-10 h-10 rounded-full bg-surface-container/90 text-primary flex items-center justify-center shadow-sm">
                   <MaterialIcon name="play_arrow" className="text-[24px]" filled />
                 </span>
               </div>

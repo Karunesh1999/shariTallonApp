@@ -95,9 +95,17 @@ export const TrendingTracksPage: React.FC<TrendingTracksPageProps> = ({
             >
               <div className="flex items-center gap-gutter-md min-w-0">
                 <div
-                  className={`w-12 h-12 rounded-lg ${track.bgClass} ${track.textClass} flex items-center justify-center shrink-0`}
+                  className={`w-12 h-12 rounded-lg ${track.bgClass} ${track.textClass} overflow-hidden flex items-center justify-center shrink-0`}
                 >
-                  <MaterialIcon name={track.icon} className="text-[24px]" />
+                  {track.coverImage ? (
+                    <img
+                      src={track.coverImage}
+                      alt={track.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <MaterialIcon name={track.icon} className="text-[24px]" />
+                  )}
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="font-body text-body-lg text-on-surface truncate">

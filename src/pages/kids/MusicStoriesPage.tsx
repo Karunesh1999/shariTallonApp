@@ -1,5 +1,6 @@
 import React from 'react'
 import type { NavigateFn } from '../../types'
+import { KIDS_IMAGES } from '../../data/kidsData'
 import { MaterialIcon } from '../../components/ui/MaterialIcon'
 
 interface MusicStoriesPageProps {
@@ -29,9 +30,12 @@ export const MusicStoriesPage: React.FC<MusicStoriesPageProps> = ({
       <main className="flex flex-col gap-section px-page-margin">
         {/* Featured Audio Story */}
         <section className="rounded-xl bg-surface-container p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
-          <div className="w-full h-36 rounded-lg bg-gradient-to-br from-kids-pink to-kids-lavender flex flex-col items-center justify-center text-on-kids-lavender gap-gutter-xs">
-            <MaterialIcon name="auto_stories" className="text-[48px]" />
-            <span className="font-label text-label-sm">Illustrated Story Cover</span>
+          <div className="w-full h-40 rounded-lg bg-gradient-to-br from-kids-pink to-kids-lavender overflow-hidden">
+            <img
+              src={KIDS_IMAGES.fluteStory}
+              alt="Shari Tallon playing silver flute"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
           <div className="flex flex-col gap-gutter-xs">
             <h2 className="font-title text-title-lg text-on-surface">

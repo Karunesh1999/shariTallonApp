@@ -129,9 +129,17 @@ export const MusicHomePage: React.FC<MusicHomePageProps> = ({ onNavigate }) => {
                 className="w-32 shrink-0 flex flex-col gap-gutter-xs text-left cursor-pointer"
               >
                 <div
-                  className={`w-32 h-32 rounded-lg ${track.bgClass} flex items-center justify-center ${track.textClass} shadow-sm`}
+                  className={`w-32 h-32 rounded-lg ${track.bgClass} overflow-hidden flex items-center justify-center ${track.textClass} shadow-sm`}
                 >
-                  <MaterialIcon name={track.icon} className="text-[36px]" />
+                  {track.coverImage ? (
+                    <img
+                      src={track.coverImage}
+                      alt={track.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <MaterialIcon name={track.icon} className="text-[36px]" />
+                  )}
                 </div>
                 <span className="font-body text-body-md text-on-surface truncate">
                   {track.title}
@@ -169,9 +177,17 @@ export const MusicHomePage: React.FC<MusicHomePageProps> = ({ onNavigate }) => {
                 className="rounded-xl bg-surface-container p-gutter-md shadow-sm flex flex-col gap-gutter-sm text-left cursor-pointer"
               >
                 <div
-                  className={`w-full aspect-square rounded-lg ${album.bgClass} flex items-center justify-center ${album.textClass}`}
+                  className={`w-full aspect-square rounded-lg ${album.bgClass} overflow-hidden flex items-center justify-center ${album.textClass}`}
                 >
-                  <MaterialIcon name={album.icon} className="text-[36px]" />
+                  {album.coverImage ? (
+                    <img
+                      src={album.coverImage}
+                      alt={album.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <MaterialIcon name={album.icon} className="text-[36px]" />
+                  )}
                 </div>
                 <div className="flex flex-col">
                   <span className="font-body text-body-md text-on-surface">

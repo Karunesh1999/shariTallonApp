@@ -33,12 +33,20 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
       <main className="flex flex-col gap-section px-page-margin pt-gutter-lg">
         {/* Active Video Player Frame */}
         <section className="rounded-xl bg-surface-container p-gutter-md shadow-sm flex flex-col gap-gutter-md">
-          <div className="w-full aspect-video rounded-lg bg-gradient-to-br from-kids-mint to-kids-yellow flex flex-col items-center justify-center gap-gutter-sm relative">
+          <div className="w-full aspect-video rounded-lg bg-gradient-to-br from-kids-mint to-kids-yellow overflow-hidden flex flex-col items-center justify-center gap-gutter-sm relative">
+            {activeVideo.coverImage && (
+              <img
+                src={activeVideo.coverImage}
+                alt={activeVideo.title}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            )}
+            <div className="absolute inset-0 bg-black/20" />
             <button
               type="button"
               onClick={() => setIsPlayingVideo((prev) => !prev)}
               aria-label={isPlayingVideo ? 'Pause video' : 'Play video'}
-              className="w-16 h-16 rounded-full bg-surface-container text-primary shadow-md flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+              className="relative z-10 w-16 h-16 rounded-full bg-surface-container text-primary shadow-md flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
             >
               <MaterialIcon
                 name={isPlayingVideo ? 'pause' : 'play_arrow'}
@@ -46,9 +54,11 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
                 filled
               />
             </button>
-            <span className="font-label text-label-sm text-on-kids-mint">
-              {isPlayingVideo ? `Playing: ${activeVideo.title}` : 'Original Video Thumbnail'}
-            </span>
+            {isPlayingVideo && (
+              <span className="relative z-10 px-gutter-md py-0.5 rounded-full bg-surface-container/90 font-label text-label-sm text-on-surface">
+                Playing: {activeVideo.title}
+              </span>
+            )}
           </div>
           <div className="flex items-center justify-between">
             <div>
@@ -84,9 +94,22 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
                 className="rounded-xl bg-surface-container p-gutter-md shadow-sm flex items-center gap-gutter-md text-left cursor-pointer hover:opacity-95"
               >
                 <div
-                  className={`w-24 h-16 rounded-lg ${vid.bgClass} ${vid.textClass} flex items-center justify-center shrink-0`}
+                  className={`w-24 h-16 rounded-lg ${vid.bgClass} ${vid.textClass} overflow-hidden relative flex items-center justify-center shrink-0`}
                 >
-                  <MaterialIcon name="play_circle" className="text-[28px]" filled />
+                  {vid.coverImage && (
+                    <img
+                      src={vid.coverImage}
+                      alt={vid.title}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                  <span className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                    <MaterialIcon
+                      name="play_circle"
+                      className="text-[28px] text-white"
+                      filled
+                    />
+                  </span>
                 </div>
                 <div className="flex flex-col">
                   <span className="font-title text-title-sm text-on-surface">

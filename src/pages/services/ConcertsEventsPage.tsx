@@ -1,5 +1,6 @@
 import React from 'react'
 import type { NavigateFn } from '../../types'
+import { ARTIST_IMAGES } from '../../data/musicData'
 import { MaterialIcon } from '../../components/ui/MaterialIcon'
 
 interface ConcertsEventsPageProps {
@@ -29,9 +30,12 @@ export const ConcertsEventsPage: React.FC<ConcertsEventsPageProps> = ({
       <main className="flex flex-col gap-gutter-lg px-page-margin">
         {/* Upcoming Concert Card */}
         <article className="rounded-xl bg-surface-container p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
-          <div className="w-full h-36 rounded-lg bg-soft-lavender flex flex-col items-center justify-center text-primary gap-gutter-xs">
-            <MaterialIcon name="event" className="text-[40px]" />
-            <span className="font-label text-label-sm">Original Concert Photo</span>
+          <div className="w-full h-44 rounded-lg bg-soft-lavender overflow-hidden">
+            <img
+              src={ARTIST_IMAGES.houseConcerts}
+              alt="Shari Tallon performing house concert"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm text-primary uppercase tracking-wider">
@@ -57,6 +61,13 @@ export const ConcertsEventsPage: React.FC<ConcertsEventsPageProps> = ({
 
         {/* Family Show Card */}
         <article className="rounded-xl bg-surface-container p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div className="w-full h-40 rounded-lg bg-kids-mint overflow-hidden">
+            <img
+              src={ARTIST_IMAGES.familyConcerts}
+              alt="Interactive family concert"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm text-on-kids-mint uppercase tracking-wider">
               Sunday, June 7 · 10:30 AM

@@ -1,7 +1,11 @@
 import type { AlbumItem, ConcertEventItem, LessonProgramItem, PlaylistItem, TrackItem } from '../types'
 import shariHeroImg from '../assets/images/hero/shari-tallon-hero.jpg'
+import shariLiveImg from '../assets/images/hero/shari-live-performance.jpg'
 import sundaySerenadeImg from '../assets/images/concerts/sunday-serenade.jpg'
 import liveSundaySerenadeImg from '../assets/images/concerts/live-sunday-serenade.png'
+import flutePerformanceImg from '../assets/images/concerts/shari-flute-performance.jpg'
+import enchanteeImg from '../assets/images/concerts/enchantee.jpg'
+import fathersWaltzImg from '../assets/images/concerts/fathers-waltz.jpg'
 import houseConcertsImg from '../assets/images/concerts/house-concerts.jpg'
 import familyConcertsImg from '../assets/images/concerts/family-concerts.jpg'
 import eduPreschoolImg from '../assets/images/education/preschool-music.jpg'
@@ -11,8 +15,15 @@ import eduExceptionalImg from '../assets/images/education/exceptional-students.j
 
 export const ARTIST_IMAGES = {
   portrait: shariHeroImg,
+  livePerformance: shariLiveImg,
   sundaySerenade: sundaySerenadeImg,
   liveSundaySerenade: liveSundaySerenadeImg,
+  flutePerformance: flutePerformanceImg,
+  houseConcerts: houseConcertsImg,
+  familyConcerts: familyConcertsImg,
+  musicLessons: eduLessonsImg,
+  enchantee: enchanteeImg,
+  fathersWaltz: fathersWaltzImg,
 }
 
 export const ALL_TRACKS: TrackItem[] = [
@@ -28,6 +39,7 @@ export const ALL_TRACKS: TrackItem[] = [
     bgClass: 'bg-soft-lavender',
     textClass: 'text-primary',
     albumId: 'rain-and-sunshine-album',
+    coverImage: sundaySerenadeImg,
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -42,6 +54,7 @@ export const ALL_TRACKS: TrackItem[] = [
     bgClass: 'bg-warm-pink',
     textClass: 'text-on-warm-pink',
     albumId: 'evening-sanctuary-album',
+    coverImage: liveSundaySerenadeImg,
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -56,6 +69,7 @@ export const ALL_TRACKS: TrackItem[] = [
     bgClass: 'bg-surface-container-high',
     textClass: 'text-primary',
     albumId: 'flute-meditations',
+    coverImage: flutePerformanceImg,
     bandcampUrl: 'https://sharitallon.bandcamp.com/album/the-flow',
   },
   {
@@ -70,6 +84,7 @@ export const ALL_TRACKS: TrackItem[] = [
     bgClass: 'bg-soft-lavender',
     textClass: 'text-primary',
     albumId: 'quiet-horizons',
+    coverImage: enchanteeImg,
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -84,6 +99,7 @@ export const ALL_TRACKS: TrackItem[] = [
     bgClass: 'bg-kids-mint',
     textClass: 'text-on-kids-mint',
     albumId: 'rain-and-sunshine-album',
+    coverImage: flutePerformanceImg,
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -98,6 +114,7 @@ export const ALL_TRACKS: TrackItem[] = [
     bgClass: 'bg-warm-pink',
     textClass: 'text-on-warm-pink',
     albumId: 'rain-and-sunshine-album',
+    coverImage: fathersWaltzImg,
     bandcampUrl: 'https://sharitallon.bandcamp.com/album/my-piano-and-me',
   },
   {
@@ -112,6 +129,7 @@ export const ALL_TRACKS: TrackItem[] = [
     bgClass: 'bg-soft-lavender',
     textClass: 'text-primary',
     albumId: 'rain-and-sunshine-album',
+    coverImage: shariLiveImg,
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
   {
@@ -126,6 +144,7 @@ export const ALL_TRACKS: TrackItem[] = [
     bgClass: 'bg-surface-container-high',
     textClass: 'text-primary',
     albumId: 'quiet-horizons',
+    coverImage: flutePerformanceImg,
     bandcampUrl: 'https://sharitallon.bandcamp.com/',
   },
 ]
@@ -171,6 +190,7 @@ export const ALBUMS: AlbumItem[] = [
     icon: 'water_drop',
     bgClass: 'bg-warm-pink',
     textClass: 'text-on-warm-pink',
+    coverImage: enchanteeImg,
     tracks: ALL_TRACKS.filter((t) => t.albumId === 'rain-and-sunshine-album'),
   },
   {
@@ -183,6 +203,7 @@ export const ALBUMS: AlbumItem[] = [
     icon: 'spa',
     bgClass: 'bg-surface-container-high',
     textClass: 'text-primary',
+    coverImage: flutePerformanceImg,
     tracks: ALL_TRACKS.filter((t) =>
       ['morning-mist', 'silver-mist-at-dawn', 'whispering-pines'].includes(t.id),
     ),
@@ -197,6 +218,7 @@ export const ALBUMS: AlbumItem[] = [
     icon: 'bedtime',
     bgClass: 'bg-kids-lavender',
     textClass: 'text-on-kids-lavender',
+    coverImage: fathersWaltzImg,
     tracks: ALL_TRACKS.filter((t) =>
       ['quiet-meadow-breeze', 'still-waters', 'evening-sanctuary'].includes(t.id),
     ),

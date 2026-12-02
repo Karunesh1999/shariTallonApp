@@ -1,4 +1,17 @@
 import type { KidsAgeGroup, KidsSongItem, KidsVideoItem } from '../types'
+import kidsRhythmBandImg from '../assets/images/education/kids-rhythm-band.png'
+import preschoolMusicImg from '../assets/images/education/preschool-music.jpg'
+import schoolProgramsImg from '../assets/images/education/school-programs.jpg'
+import familyConcertsImg from '../assets/images/concerts/family-concerts.jpg'
+import flutePerformanceImg from '../assets/images/concerts/shari-flute-performance.jpg'
+
+export const KIDS_IMAGES = {
+  rhythmBand: kidsRhythmBandImg,
+  preschool: preschoolMusicImg,
+  schoolPrograms: schoolProgramsImg,
+  familyConcerts: familyConcertsImg,
+  fluteStory: flutePerformanceImg,
+}
 
 export const AGE_GROUPS: Array<{
   id: KidsAgeGroup
@@ -114,6 +127,7 @@ export const KIDS_VIDEOS: KidsVideoItem[] = [
     ageLabel: 'Ages 1–5',
     bgClass: 'bg-kids-lavender',
     textClass: 'text-on-kids-lavender',
+    coverImage: kidsRhythmBandImg,
     youtubeUrl: 'https://www.youtube.com/@sharitallon',
   },
   {
@@ -124,6 +138,7 @@ export const KIDS_VIDEOS: KidsVideoItem[] = [
     ageLabel: 'Ages 1–8',
     bgClass: 'bg-kids-pink',
     textClass: 'text-on-kids-pink',
+    coverImage: preschoolMusicImg,
     youtubeUrl: 'https://www.youtube.com/@sharitallon',
   },
   {
@@ -134,6 +149,7 @@ export const KIDS_VIDEOS: KidsVideoItem[] = [
     ageLabel: 'Ages 1–5',
     bgClass: 'bg-kids-mint',
     textClass: 'text-on-kids-mint',
+    coverImage: familyConcertsImg,
     youtubeUrl: 'https://www.youtube.com/@sharitallon',
   },
 ]
