@@ -13,6 +13,9 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
   const [activeVideo, setActiveVideo] = useState(KIDS_VIDEOS[0])
   const [isPlayingVideo, setIsPlayingVideo] = useState(false)
   const [isMobileFullscreen, setIsMobileFullscreen] = useState(false)
+  const [rotationDeg, setRotationDeg] = useState(0)
+
+  const isSideways = isMobileFullscreen && (rotationDeg === 90 || rotationDeg === 270)
 
   return (
     <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-28">
@@ -37,7 +40,7 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
           <div
             className={
               isMobileFullscreen
-                ? 'fixed inset-0 z-50 bg-black flex flex-col items-center justify-center'
+                ? 'fixed inset-0 z-50 bg-black flex items-center justify-center overflow-hidden'
                 : 'w-full aspect-video rounded-lg bg-gradient-to-br from-kids-mint to-kids-yellow overflow-hidden flex flex-col items-center justify-center gap-gutter-sm relative'
             }
           >
@@ -50,27 +53,67 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
                   controls
                   autoPlay
                   playsInline
+                  style={
+                    isMobileFullscreen && rotationDeg !== 0
+                      ? { transform: `rotate(${rotationDeg}deg)` }
+                      : undefined
+                  }
                   className={
                     isMobileFullscreen
-                      ? 'w-full h-full object-contain bg-black'
+                      ? isSideways
+                        ? 'w-[100dvh] h-[100vw] max-w-none object-contain bg-black transition-transform duration-200'
+                        : 'w-full h-full object-contain bg-black transition-transform duration-200'
                       : 'w-full h-full object-cover [&:fullscreen]:object-contain bg-black'
                   }
                 />
-                <button
-                  type="button"
-                  onClick={() => setIsMobileFullscreen((prev) => !prev)}
-                  aria-label={
-                    isMobileFullscreen
-                      ? 'Exit mobile fullscreen'
-                      : 'Mobile fullscreen'
-                  }
-                  className="absolute top-3 right-3 z-50 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 cursor-pointer"
-                >
-                  <MaterialIcon
-                    name={isMobileFullscreen ? 'fullscreen_exit' : 'fullscreen'}
-                    className="text-[20px]"
-                  />
-                </button>
+                <div className="absolute top-3 right-3 z-50 flex items-center gap-2">
+                  {isMobileFullscreen && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRotationDeg((prev) => (prev - 90 + 360) % 360)
+                        }
+                        aria-label="Rotate left"
+                        className="w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 cursor-pointer"
+                      >
+                        <MaterialIcon name="rotate_left" className="text-[20px]" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRotationDeg((prev) => (prev + 90) % 360)
+                        }
+                        aria-label="Rotate right"
+                        className="w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 cursor-pointer"
+                      >
+                        <MaterialIcon name="rotate_right" className="text-[20px]" />
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isMobileFullscreen) {
+                        setIsMobileFullscreen(false)
+                        setRotationDeg(0)
+                      } else {
+                        setIsMobileFullscreen(true)
+                      }
+                    }}
+                    aria-label={
+                      isMobileFullscreen
+                        ? 'Exit mobile fullscreen'
+                        : 'Mobile fullscreen'
+                    }
+                    className="w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 cursor-pointer"
+                  >
+                    <MaterialIcon
+                      name={isMobileFullscreen ? 'fullscreen_exit' : 'fullscreen'}
+                      className="text-[20px]"
+                    />
+                  </button>
+                </div>
               </>
             ) : (
               <>
@@ -97,9 +140,9 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
               </>
             )}
           </div>
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="font-title text-title-md text-on-surface">
+          <div className="flex items-center justify-between gap-gutter-md">
+            <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+              <h2 className="font-title text-title-sm sm:text-title-md text-on-surface leading-snug">
                 {activeVideo.title}
               </h2>
               <p className="font-body text-body-sm text-on-surface-variant">
@@ -109,7 +152,7 @@ export const InteractiveVideosPage: React.FC<InteractiveVideosPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/kids/sing-along')}
-              className="px-gutter-md py-gutter-xs rounded-full bg-kids-pink text-on-kids-pink font-label text-label-md cursor-pointer"
+              className="shrink-0 whitespace-nowrap px-gutter-lg py-gutter-xs rounded-full bg-kids-pink text-on-kids-pink font-label text-label-md cursor-pointer hover:opacity-90"
             >
               Sing Along
             </button>

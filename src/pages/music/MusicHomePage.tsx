@@ -19,14 +19,7 @@ export const MusicHomePage: React.FC<MusicHomePageProps> = ({ onNavigate }) => {
     <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-36">
       {/* Top App Header */}
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
-        <button
-          type="button"
-          onClick={() => onNavigate('/concerts')}
-          aria-label="Concerts and Events"
-          className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low cursor-pointer"
-        >
-          <MaterialIcon name="menu" className="text-[24px]" />
-        </button>
+        <span className="w-10 h-10" />
         <h1 className="font-headline text-headline-md text-on-surface">Home</h1>
         <button
           type="button"
