@@ -14,62 +14,57 @@ export const PreschoolMusicPage: React.FC<PreschoolMusicPageProps> = ({
   onNavigate,
 }) => {
   return (
-    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-kids-bg flex flex-col relative pb-28">
-      <KidsHeader
-        title="Music for Preschoolers"
-        onNavigate={onNavigate}
-        bgClass="bg-kids-mint/60"
-      />
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-[#FDF2F8] via-[#FAF7FC] to-white flex flex-col relative pb-28">
+      <KidsHeader title="Music for Preschoolers" onNavigate={onNavigate} />
 
-      <main className="flex flex-col gap-section px-page-margin pt-gutter-md">
-        <p className="font-body text-body-md text-on-surface-variant text-pretty">
-          {PRESCHOOL_CONTENT.intro}
-        </p>
-
+      <main className="flex flex-col gap-5 px-page-margin pt-2">
         {/* Preschool Programs */}
-        <section className="flex flex-col gap-gutter-md">
+        <section className="flex flex-col gap-3.5">
           {PRESCHOOL_CONTENT.programs.map((prog) => (
             <KidsContentCard
               key={prog.title}
               title={prog.title}
-              description={prog.description}
               image={prog.image}
             />
           ))}
         </section>
 
         {/* Educational Benefits of Music */}
-        <section className="flex flex-col gap-gutter-md">
-          <h2 className="font-title text-title-md text-kids-text">
+        <section className="flex flex-col gap-3">
+          <h2 className="font-title text-[16px] font-bold text-kids-dark">
             Educational Benefits of Music
           </h2>
-          <div className="grid grid-cols-2 gap-gutter-md">
+          <div className="grid grid-cols-2 gap-3">
             {PRESCHOOL_CONTENT.benefits.map((b) => (
               <div
                 key={b.domain}
-                className={`rounded-xl ${b.bgClass} ${b.textClass} p-gutter-md shadow-xs flex flex-col gap-1`}
+                className="rounded-[20px] bg-white p-3.5 shadow-[0_6px_20px_-6px_rgba(26,24,34,0.08)] border border-[#F0EAF2] flex flex-col gap-1.5"
               >
-                <span className="font-title text-title-sm">{b.domain}</span>
-                <p className="font-body text-body-sm opacity-90">{b.detail}</p>
+                <span className={`self-start px-2.5 py-0.5 rounded-full ${b.bgClass} ${b.textClass} font-label text-[11px] font-semibold`}>
+                  {b.domain}
+                </span>
+                <p className="font-body text-[12px] text-[#524E5E] leading-snug">
+                  {b.detail}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Montessori & Community Reviews */}
-        <section className="flex flex-col gap-gutter-md">
-          <h2 className="font-title text-title-md text-kids-text">
+        <section className="flex flex-col gap-3">
+          <h2 className="font-title text-[16px] font-bold text-kids-dark">
             Montessori &amp; Teacher Reviews
           </h2>
           {PRESCHOOL_CONTENT.reviews.map((rev) => (
             <blockquote
               key={rev.author}
-              className="rounded-xl bg-white p-gutter-lg shadow-sm border border-outline-variant/30 flex flex-col gap-2"
+              className="rounded-[20px] bg-white p-4 shadow-[0_6px_20px_-6px_rgba(26,24,34,0.08)] border border-[#F0EAF2] flex flex-col gap-2"
             >
-              <p className="font-body text-body-sm text-kids-text italic">
+              <p className="font-body text-[13px] text-kids-dark italic leading-relaxed">
                 &ldquo;{rev.quote}&rdquo;
               </p>
-              <footer className="font-label text-label-sm text-primary">
+              <footer className="font-label text-[12px] font-semibold text-[#E11D74]">
                 — {rev.author}
               </footer>
             </blockquote>

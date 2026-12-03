@@ -12,23 +12,23 @@ export const KidsProgramCard: React.FC<KidsProgramCardProps> = ({
   onBook,
 }) => {
   return (
-    <article className="rounded-xl bg-white overflow-hidden shadow-xs border border-outline-variant/20 flex flex-col">
-      <div className="w-full h-44 bg-kids-mint/30 overflow-hidden relative">
+    <article className="rounded-[22px] bg-white p-3 shadow-[0_8px_28px_-8px_rgba(26,24,34,0.08)] border border-[#F0EAF2] flex flex-col gap-3">
+      <div className="w-full h-44 rounded-[16px] bg-kids-pink/40 overflow-hidden relative">
         <img
           src={program.image}
           alt={program.title}
           className="w-full h-full object-cover"
           loading="lazy"
         />
-        <span
-          className={`absolute top-3 left-3 px-3 py-1 rounded-full ${program.bgClass} ${program.textClass} font-label text-label-sm`}
-        >
+        <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-kids-dark font-label text-label-sm shadow-xs">
           {program.ageGroup}
         </span>
       </div>
-      <div className="p-gutter-lg flex flex-col gap-2">
-        <h3 className="font-title text-title-md text-kids-text">{program.title}</h3>
-        <p className="font-body text-body-sm text-primary flex items-start gap-1.5">
+      <div className="px-1.5 pb-1 flex flex-col gap-2">
+        <h3 className="font-title text-title-md text-kids-dark">
+          {program.title}
+        </h3>
+        <p className="font-body text-body-sm text-[#E11D74] flex items-start gap-1.5">
           <MaterialIcon name="location_on" className="text-[16px] shrink-0 mt-0.5" />
           <span>{program.location}</span>
         </p>
@@ -43,9 +43,10 @@ export const KidsProgramCard: React.FC<KidsProgramCardProps> = ({
         <button
           type="button"
           onClick={() => onBook(program.title)}
-          className="mt-1 w-full min-h-[42px] rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer hover:opacity-95"
+          className="mt-1 w-full min-h-[44px] rounded-full bg-gradient-to-r from-[#FF7A59] via-[#FF477E] to-[#E11D74] text-white font-label text-label-md shadow-sm cursor-pointer hover:opacity-95 inline-flex items-center justify-center gap-1.5"
         >
-          Enquire
+          <span>Enquire Now</span>
+          <MaterialIcon name="arrow_forward" className="text-[16px]" />
         </button>
       </div>
     </article>

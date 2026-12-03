@@ -24,18 +24,21 @@
   --color-outline: #7C757E;
   --color-outline-variant: #CDC4CE;
 
-  --color-kids-bg: #F7FCF8;
-  --color-kids-text: #39343B;
-  --color-kids-mint: #C9F1DF;
-  --color-on-kids-mint: #12372B;
-  --color-kids-yellow: #FFE28A;
-  --color-on-kids-yellow: #3C2F00;
-  --color-kids-pink: #F7D5E5;
-  --color-on-kids-pink: #402A36;
-  --color-kids-lavender: #DCCCF7;
-  --color-on-kids-lavender: #201536;
+  --color-kids-bg: #FDF7FA;
+  --color-kids-text: #1A1822;
+  --color-kids-dark: #1A1822;
+  --color-kids-accent: #E11D74;
+  --color-kids-coral: #FF7A59;
+  --color-kids-mint: #E0F2FE;
+  --color-on-kids-mint: #0369A1;
+  --color-kids-yellow: #FEF3C7;
+  --color-on-kids-yellow: #B45309;
+  --color-kids-pink: #FCE7F3;
+  --color-on-kids-pink: #BE185D;
+  --color-kids-lavender: #F3E8FF;
+  --color-on-kids-lavender: #7E22CE;
   --color-kids-surface: #FFFFFF;
-  --color-on-kids-surface: #39343B;
+  --color-on-kids-surface: #1A1822;
 
   --color-success: #2A4D40;
   --color-on-success: #FFFFFF;

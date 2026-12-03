@@ -14,19 +14,10 @@ export const CommunityProgramsPage: React.FC<CommunityProgramsPageProps> = ({
   onNavigate,
 }) => {
   return (
-    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-kids-bg flex flex-col relative pb-28">
-      <KidsHeader
-        title="Community Music Programs"
-        onNavigate={onNavigate}
-        bgClass="bg-kids-yellow/60"
-      />
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-[#FDF2F8] via-[#FAF7FC] to-white flex flex-col relative pb-28">
+      <KidsHeader title="Community Music Programs" onNavigate={onNavigate} />
 
-      <main className="flex flex-col gap-gutter-lg px-page-margin pt-gutter-md">
-        <p className="font-body text-body-md text-on-surface-variant">
-          Circle time for babies, toddlers, and preschoolers, plus group music
-          classes at Stouffville Leisure Centre &amp; Angus Glen Community Centre.
-        </p>
-
+      <main className="flex flex-col gap-4 px-page-margin pt-2">
         {COMMUNITY_PROGRAMS.map((prog) => (
           <KidsProgramCard
             key={prog.id}

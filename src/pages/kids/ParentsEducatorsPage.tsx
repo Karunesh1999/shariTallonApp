@@ -14,18 +14,10 @@ export const ParentsEducatorsPage: React.FC<ParentsEducatorsPageProps> = ({
   onNavigate,
 }) => {
   return (
-    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-kids-bg flex flex-col relative pb-28">
-      <KidsHeader
-        title="Parents & Educators"
-        onNavigate={onNavigate}
-        bgClass="bg-kids-mint/60"
-      />
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-[#FDF2F8] via-[#FAF7FC] to-white flex flex-col relative pb-28">
+      <KidsHeader title="Parents & Educators" onNavigate={onNavigate} />
 
-      <main className="flex flex-col gap-gutter-lg px-page-margin pt-gutter-md">
-        <p className="font-body text-body-md text-on-surface-variant text-pretty">
-          {PARENTS_EDUCATORS_DATA.intro}
-        </p>
-
+      <main className="flex flex-col gap-4 px-page-margin pt-2">
         {PARENTS_EDUCATORS_DATA.resources.map((res) => (
           <KidsContentCard
             key={res.title}

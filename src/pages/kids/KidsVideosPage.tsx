@@ -26,21 +26,17 @@ export const KidsVideosPage: React.FC<KidsVideosPageProps> = ({
     isMobileFullscreen && (rotationDeg === 90 || rotationDeg === 270)
 
   return (
-    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-kids-bg flex flex-col relative pb-28">
-      <KidsHeader
-        title="Music Videos"
-        onNavigate={onNavigate}
-        bgClass="bg-kids-lavender/50"
-      />
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-[#FDF2F8] via-[#FAF7FC] to-white flex flex-col relative pb-28">
+      <KidsHeader title="Music Videos" onNavigate={onNavigate} />
 
-      <main className="flex flex-col gap-gutter-lg px-page-margin pt-gutter-md">
+      <main className="flex flex-col gap-4 px-page-margin pt-2">
         {/* Direct Local Video Player */}
-        <section className="rounded-xl bg-white p-gutter-md shadow-xs border border-outline-variant/20 flex flex-col gap-gutter-sm">
+        <section className="rounded-[22px] bg-white p-3.5 shadow-[0_8px_28px_-8px_rgba(26,24,34,0.08)] border border-[#F0EAF2] flex flex-col gap-3">
           <div
             className={
               isMobileFullscreen
                 ? 'fixed inset-0 z-50 bg-black flex items-center justify-center overflow-hidden'
-                : 'w-full aspect-video rounded-lg bg-black overflow-hidden relative flex items-center justify-center'
+                : 'w-full aspect-video rounded-[16px] bg-black overflow-hidden relative flex items-center justify-center'
             }
           >
             {isPlaying ? (
@@ -126,7 +122,7 @@ export const KidsVideosPage: React.FC<KidsVideosPageProps> = ({
                   type="button"
                   onClick={() => setIsPlaying(true)}
                   aria-label="Play video"
-                  className="relative z-10 w-16 h-16 rounded-full bg-white text-primary shadow-md flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                  className="relative z-10 w-16 h-16 rounded-full bg-gradient-to-r from-[#FF7A59] via-[#FF477E] to-[#E11D74] text-white shadow-[0_10px_24px_-4px_rgba(225,29,116,0.5)] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
                 >
                   <MaterialIcon name="play_arrow" className="text-[36px]" filled />
                 </button>
@@ -136,10 +132,10 @@ export const KidsVideosPage: React.FC<KidsVideosPageProps> = ({
 
           <div className="flex items-center justify-between gap-gutter-md px-1">
             <div className="min-w-0 flex-1">
-              <h2 className="font-title text-title-sm sm:text-title-md text-kids-text truncate">
+              <h2 className="font-title text-[16px] font-bold text-kids-dark truncate">
                 {activeVideo.title}
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant truncate">
+              <p className="font-body text-[12px] font-medium text-[#E11D74] truncate">
                 {activeVideo.category}
               </p>
             </div>
@@ -147,8 +143,8 @@ export const KidsVideosPage: React.FC<KidsVideosPageProps> = ({
         </section>
 
         {/* Video List */}
-        <section className="flex flex-col gap-gutter-sm">
-          <h3 className="font-title text-title-sm text-kids-text">Up Next</h3>
+        <section className="flex flex-col gap-2.5">
+          <h3 className="font-title text-[15px] font-bold text-kids-dark">Up Next</h3>
           {KIDS_VIDEOS.map((vid) => (
             <KidsVideoCard
               key={vid.id}

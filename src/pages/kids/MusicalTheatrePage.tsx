@@ -14,31 +14,14 @@ export const MusicalTheatrePage: React.FC<MusicalTheatrePageProps> = ({
   onNavigate,
 }) => {
   return (
-    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-kids-bg flex flex-col relative pb-28">
-      <KidsHeader
-        title="Musical Theatre"
-        onNavigate={onNavigate}
-        bgClass="bg-kids-pink/60"
-      />
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-[#FDF2F8] via-[#FAF7FC] to-white flex flex-col relative pb-28">
+      <KidsHeader title="Musical Theatre" onNavigate={onNavigate} />
 
-      <main className="flex flex-col gap-gutter-lg px-page-margin pt-gutter-md">
-        <section className="rounded-xl bg-kids-yellow/50 p-gutter-lg flex flex-col gap-1">
-          <span className="font-label text-label-sm text-on-kids-yellow uppercase tracking-wider">
-            {MUSICAL_THEATRE_DATA.subtitle}
-          </span>
-          <h2 className="font-title text-title-lg text-kids-text">
-            {MUSICAL_THEATRE_DATA.title}
-          </h2>
-          <p className="font-body text-body-md text-on-surface-variant">
-            {MUSICAL_THEATRE_DATA.description}
-          </p>
-        </section>
-
+      <main className="flex flex-col gap-4 px-page-margin pt-2">
         {MUSICAL_THEATRE_DATA.sections.map((sec) => (
           <KidsContentCard
             key={sec.title}
             title={sec.title}
-            description={sec.body}
             image={sec.image}
           />
         ))}

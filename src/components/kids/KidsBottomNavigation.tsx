@@ -20,11 +20,11 @@ export const KidsBottomNavigation: React.FC<KidsBottomNavigationProps> = ({
   onNavigate,
 }) => {
   return (
-    <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] sm:max-w-[480px] z-30">
-      <nav
-        aria-label="Kids navigation"
-        className="bg-white border-t border-outline-variant/30 px-2 pt-gutter-sm pb-[max(10px,env(safe-area-inset-bottom))] grid grid-cols-5 items-center shadow-[0_-4px_20px_-6px_rgba(57,52,59,0.08)]"
-      >
+    <nav
+      aria-label="Kids navigation"
+      className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] sm:max-w-[480px] z-30 bg-white/95 backdrop-blur-md border-t border-[#F0EAF2] pb-[max(6px,env(safe-area-inset-bottom))]"
+    >
+      <div className="grid grid-cols-5 h-16 items-center px-1">
         {KIDS_NAV_ITEMS.map((item) => {
           const isActive = currentRoute === item.route
           return (
@@ -33,24 +33,28 @@ export const KidsBottomNavigation: React.FC<KidsBottomNavigationProps> = ({
               type="button"
               onClick={() => onNavigate(item.route)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex flex-col items-center gap-1 py-gutter-xs transition-colors duration-state-change cursor-pointer ${
+              className={`flex flex-col items-center justify-center gap-0.5 py-1.5 transition-colors cursor-pointer ${
                 isActive
-                  ? 'text-primary'
-                  : 'text-on-surface-variant hover:text-primary'
+                  ? 'text-[#E11D74]'
+                  : 'text-[#6B6678] hover:text-kids-dark'
               }`}
             >
+              <MaterialIcon
+                name={item.icon}
+                className="text-[22px]"
+                filled={isActive}
+              />
               <span
-                className={`inline-flex items-center justify-center px-3 py-0.5 rounded-full ${
-                  isActive ? 'bg-kids-mint/70' : ''
+                className={`font-label text-[11px] leading-tight ${
+                  isActive ? 'font-semibold' : 'font-medium'
                 }`}
               >
-                <MaterialIcon name={item.icon} className="text-[22px]" filled={isActive} />
+                {item.label}
               </span>
-              <span className="font-label text-label-sm">{item.label}</span>
             </button>
           )
         })}
-      </nav>
-    </div>
+      </div>
+    </nav>
   )
 }

@@ -7,33 +7,28 @@ interface InstrumentCardProps {
 
 export const InstrumentCard: React.FC<InstrumentCardProps> = ({ instrument }) => {
   return (
-    <article className="rounded-xl bg-white overflow-hidden shadow-sm border border-outline-variant/30 flex flex-col">
-      <div className="w-full h-40 bg-kids-lavender/30 overflow-hidden relative">
+    <article className="rounded-[22px] bg-white p-3 shadow-[0_8px_28px_-8px_rgba(26,24,34,0.08)] border border-[#F0EAF2] flex flex-col gap-3">
+      <div className="w-full h-40 rounded-[16px] bg-kids-lavender/30 overflow-hidden relative">
         <img
           src={instrument.image}
           alt={instrument.name}
           className="w-full h-full object-cover object-top"
           loading="lazy"
         />
-        <span
-          className={`absolute top-3 left-3 px-3 py-1 rounded-full ${instrument.bgClass} ${instrument.textClass} font-label text-label-sm shadow-xs`}
-        >
+        <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-kids-dark font-label text-label-sm shadow-xs">
           {instrument.category}
         </span>
       </div>
-      <div className="p-gutter-lg flex flex-col gap-gutter-xs">
-        <h3 className="font-title text-title-md text-kids-text">
+      <div className="px-1.5 pb-1 flex flex-col gap-1.5">
+        <h3 className="font-title text-title-md text-kids-dark">
           {instrument.name}
         </h3>
-        <p className="font-body text-body-md text-on-surface-variant text-pretty">
-          {instrument.description}
-        </p>
         {instrument.examples && (
-          <div className="flex flex-wrap gap-1.5 pt-2">
+          <div className="flex flex-wrap gap-1.5 pt-1">
             {instrument.examples.map((ex) => (
               <span
                 key={ex}
-                className="px-2.5 py-1 rounded-full bg-kids-mint/60 text-on-kids-mint font-label text-label-sm"
+                className="px-2.5 py-1 rounded-full bg-[#FDF2F8] text-[#BE185D] font-label text-label-sm border border-[#FCE7F3]"
               >
                 {ex}
               </span>

@@ -17,11 +17,13 @@ export const KidsVideoCard: React.FC<KidsVideoCardProps> = ({
     <button
       type="button"
       onClick={() => onSelect(video)}
-      className={`w-full rounded-xl bg-white p-gutter-md shadow-sm flex items-center gap-gutter-md text-left cursor-pointer transition-all ${
-        isActive ? 'ring-2 ring-primary' : 'border border-outline-variant/30 hover:opacity-95'
+      className={`w-full rounded-[20px] bg-white p-3 shadow-[0_6px_20px_-6px_rgba(26,24,34,0.07)] flex items-center gap-3 text-left cursor-pointer transition-all ${
+        isActive
+          ? 'ring-2 ring-[#E11D74]'
+          : 'border border-[#F0EAF2] hover:opacity-95'
       }`}
     >
-      <div className="w-24 h-16 rounded-lg bg-kids-lavender overflow-hidden relative shrink-0 flex items-center justify-center">
+      <div className="w-24 h-16 rounded-xl bg-kids-lavender overflow-hidden relative shrink-0 flex items-center justify-center">
         <img
           src={video.thumbnail}
           alt={video.title}
@@ -33,10 +35,10 @@ export const KidsVideoCard: React.FC<KidsVideoCardProps> = ({
         </span>
       </div>
       <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-        <span className="font-label text-label-sm text-primary truncate">
+        <span className="font-label text-label-sm text-[#E11D74] truncate">
           {video.category}
         </span>
-        <span className="font-title text-title-sm text-kids-text leading-snug">
+        <span className="font-title text-title-sm text-kids-dark leading-snug">
           {video.title}
         </span>
       </div>

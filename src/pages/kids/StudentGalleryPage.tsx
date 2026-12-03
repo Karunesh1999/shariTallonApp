@@ -13,29 +13,19 @@ export const StudentGalleryPage: React.FC<StudentGalleryPageProps> = ({
   onNavigate,
 }) => {
   return (
-    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-kids-bg flex flex-col relative pb-28">
-      <KidsHeader
-        title="Student Performances"
-        onNavigate={onNavigate}
-        bgClass="bg-kids-lavender/60"
-      />
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-[#FDF2F8] via-[#FAF7FC] to-white flex flex-col relative pb-28">
+      <KidsHeader title="Student Performances" onNavigate={onNavigate} />
 
-      <main className="flex flex-col gap-gutter-lg px-page-margin pt-gutter-md">
-        <p className="font-body text-body-md text-on-surface-variant">
-          Original photographs and recital moments of Shari’s students playing
-          instruments, performing piano recitals, and participating in concerts.
-        </p>
-
+      <main className="flex flex-col gap-4 px-page-margin pt-2">
         {STUDENT_GALLERY.map((item) => (
           <KidsContentCard
             key={item.id}
             eyebrow={item.category}
             title={item.title}
-            description={item.caption}
             image={item.image}
           >
             {item.videoUrl && (
-              <div className="mt-3 w-full aspect-video rounded-lg overflow-hidden bg-black">
+              <div className="mt-3 w-full aspect-video rounded-[14px] overflow-hidden bg-black">
                 <video
                   src={item.videoUrl}
                   poster={item.image}

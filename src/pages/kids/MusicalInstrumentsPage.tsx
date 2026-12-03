@@ -14,19 +14,10 @@ export const MusicalInstrumentsPage: React.FC<MusicalInstrumentsPageProps> = ({
   onNavigate,
 }) => {
   return (
-    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-kids-bg flex flex-col relative pb-28">
-      <KidsHeader
-        title="Musical Instruments"
-        onNavigate={onNavigate}
-        bgClass="bg-kids-lavender/60"
-      />
+    <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-gradient-to-b from-[#FDF2F8] via-[#FAF7FC] to-white flex flex-col relative pb-28">
+      <KidsHeader title="Musical Instruments" onNavigate={onNavigate} />
 
-      <main className="flex flex-col gap-gutter-lg px-page-margin pt-gutter-md">
-        <p className="font-body text-body-md text-on-surface-variant">
-          Hands-on instruments explored in Shari’s preschool classes, community
-          programs, private lessons, and interactive family concerts.
-        </p>
-
+      <main className="flex flex-col gap-4 px-page-margin pt-2">
         {INSTRUMENTS_DATA.map((inst) => (
           <InstrumentCard key={inst.id} instrument={inst} />
         ))}

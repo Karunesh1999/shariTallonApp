@@ -170,6 +170,50 @@ export const KIDS_VIDEOS: KidsVideoItem[] = [
     embedUrl: 'https://www.youtube.com/embed/BWd2SZx2MW0?rel=0&controls=1',
     youtubeUrl: 'https://www.youtube.com/watch?v=BWd2SZx2MW0',
   },
+  {
+    id: 'fly-butterfly',
+    title: 'Fly Butterfly',
+    category: 'Movement Song',
+    description:
+      'Original movement and imagination song for young children and preschool classes.',
+    thumbnail: KIDS_IMAGES.butterflyEmblem,
+    videoUrl: '/assets/kids/videos/fly-butterfly.mp4',
+    embedUrl: 'https://www.youtube.com/embed/v1isF6hZWRA?rel=0&controls=1',
+    youtubeUrl: 'https://www.youtube.com/watch?v=v1isF6hZWRA',
+  },
+  {
+    id: 'compassion-empathy',
+    title: 'The Empathy Song (Compassion)',
+    category: 'Social-Emotional Learning',
+    description:
+      'Original Shari Tallon song helping children explore kindness and compassion.',
+    thumbnail: KIDS_IMAGES.shariCaricature,
+    videoUrl: '/assets/kids/videos/compassion-empathy.mp4',
+    embedUrl: 'https://www.youtube.com/embed/SG2DynJsmNc?rel=0&controls=1',
+    youtubeUrl: 'https://www.youtube.com/watch?v=SG2DynJsmNc',
+  },
+  {
+    id: 'brush-your-teeth',
+    title: 'Brush Your Teeth',
+    category: 'Bilingual Action Song',
+    description:
+      'Fun daily-habit action song for kids in English and French.',
+    thumbnail: KIDS_IMAGES.auroraFront,
+    videoUrl: '/assets/kids/videos/brush-your-teeth.mp4',
+    embedUrl: 'https://www.youtube.com/embed/UQt_bEP9P1Y?rel=0&controls=1',
+    youtubeUrl: 'https://www.youtube.com/watch?v=UQt_bEP9P1Y',
+  },
+  {
+    id: 'old-macdonald',
+    title: 'Old MacDonald Had a Farm',
+    category: 'Family Sing-Along',
+    description:
+      'Classic interactive farm sing-along performed live for kids and families.',
+    thumbnail: KIDS_IMAGES.stouffville1,
+    videoUrl: '/assets/kids/videos/old-macdonald.mp4',
+    embedUrl: 'https://www.youtube.com/embed/pujawCsKOzI?rel=0&controls=1',
+    youtubeUrl: 'https://www.youtube.com/watch?v=pujawCsKOzI',
+  },
 ]
 
 export const KIDS_SONGS: KidsSongItem[] = [
@@ -190,7 +234,8 @@ export const KIDS_SONGS: KidsSongItem[] = [
     description:
       'Gentle movement and imagination song inspired by Shari Tallon Music’s butterfly theme.',
     artwork: KIDS_IMAGES.butterflyEmblem,
-    youtubeUrl: 'https://www.youtube.com/@sharitallon',
+    videoId: 'fly-butterfly',
+    youtubeUrl: 'https://www.youtube.com/watch?v=v1isF6hZWRA',
   },
   {
     id: 'empathy-song',
@@ -199,7 +244,8 @@ export const KIDS_SONGS: KidsSongItem[] = [
     description:
       'Original song helping young children explore kindness, feelings, and caring for others.',
     artwork: KIDS_IMAGES.shariCaricature,
-    youtubeUrl: 'https://www.youtube.com/@sharitallon',
+    videoId: 'compassion-empathy',
+    youtubeUrl: 'https://www.youtube.com/watch?v=SG2DynJsmNc',
   },
   {
     id: 'brush-your-teeth',
@@ -208,7 +254,8 @@ export const KIDS_SONGS: KidsSongItem[] = [
     description:
       'Performed live in Huntsville, encouraging healthy daily habits in English and French.',
     artwork: KIDS_IMAGES.auroraFront,
-    youtubeUrl: 'https://www.youtube.com/@sharitallon',
+    videoId: 'brush-your-teeth',
+    youtubeUrl: 'https://www.youtube.com/watch?v=UQt_bEP9P1Y',
   },
   {
     id: 'old-macdonald',
@@ -217,7 +264,8 @@ export const KIDS_SONGS: KidsSongItem[] = [
     description:
       'Classic interactive farm sing-along performed live at Stouffville Market (47K+ YouTube views).',
     artwork: KIDS_IMAGES.stouffville1,
-    youtubeUrl: 'https://www.youtube.com/@sharitallon',
+    videoId: 'old-macdonald',
+    youtubeUrl: 'https://www.youtube.com/watch?v=pujawCsKOzI',
   },
   {
     id: 'chicken-dance',
