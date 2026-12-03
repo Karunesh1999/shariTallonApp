@@ -367,16 +367,8 @@ export const KidsHomePage: React.FC<KidsHomePageProps> = ({ onNavigate }) => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1A1822]/90 via-[#1A1822]/35 to-transparent" />
 
-            {/* Top Floating Pills */}
-            <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 text-kids-dark font-label text-[11px] font-semibold shadow-sm">
-                <MaterialIcon
-                  name="bolt"
-                  className="text-[14px] text-[#E11D74]"
-                  filled
-                />
-                Featured Concert
-              </span>
+            {/* Top Floating Icon */}
+            <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-end">
               <span className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
                 <MaterialIcon name="music_note" className="text-[18px]" />
               </span>
@@ -418,7 +410,11 @@ export const KidsHomePage: React.FC<KidsHomePageProps> = ({ onNavigate }) => {
                 <button
                   key={song.id}
                   type="button"
-                  onClick={() => onNavigate('/kids/songs')}
+                  onClick={() =>
+                    song.videoId
+                      ? onNavigate('/kids/videos', { videoId: song.videoId })
+                      : onNavigate('/kids/songs')
+                  }
                   className="w-[156px] shrink-0 rounded-[22px] bg-white p-2 shadow-[0_6px_20px_-6px_rgba(26,24,34,0.08)] border border-[#F0EAF2] text-left flex flex-col gap-2 cursor-pointer"
                 >
                   <div className="relative h-[108px] w-full rounded-[16px] overflow-hidden">

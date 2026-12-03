@@ -15,10 +15,27 @@ const KIDS_NAV_ITEMS: Array<{ route: AppRoute; label: string; icon: string }> = 
   { route: '/kids/book', label: 'Book', icon: 'calendar_month' },
 ]
 
+const PARENT_TAB_MAP: Partial<Record<AppRoute, AppRoute>> = {
+  '/kids': '/kids',
+  '/kids/concerts': '/kids/concerts',
+  '/kids/theatre': '/kids/concerts',
+  '/kids/gallery': '/kids/concerts',
+  '/kids/videos': '/kids/videos',
+  '/kids/songs': '/kids/videos',
+  '/kids/programs': '/kids/programs',
+  '/kids/preschool': '/kids/programs',
+  '/kids/instruments': '/kids/programs',
+  '/kids/lessons': '/kids/programs',
+  '/kids/educators': '/kids/programs',
+  '/kids/book': '/kids/book',
+}
+
 export const KidsBottomNavigation: React.FC<KidsBottomNavigationProps> = ({
   currentRoute,
   onNavigate,
 }) => {
+  const activeTabRoute = PARENT_TAB_MAP[currentRoute] ?? currentRoute
+
   return (
     <nav
       aria-label="Kids navigation"
@@ -26,7 +43,7 @@ export const KidsBottomNavigation: React.FC<KidsBottomNavigationProps> = ({
     >
       <div className="grid grid-cols-5 h-16 items-center px-1">
         {KIDS_NAV_ITEMS.map((item) => {
-          const isActive = currentRoute === item.route
+          const isActive = activeTabRoute === item.route
           return (
             <button
               key={item.route}

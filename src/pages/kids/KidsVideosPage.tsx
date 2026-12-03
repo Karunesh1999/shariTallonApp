@@ -115,7 +115,7 @@ export const KidsVideosPage: React.FC<KidsVideosPageProps> = ({
                 <img
                   src={activeVideo.thumbnail}
                   alt={activeVideo.title}
-                  className="w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-black/20" />
                 <button
