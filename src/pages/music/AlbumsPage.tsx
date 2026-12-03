@@ -17,7 +17,11 @@ export const AlbumsPage: React.FC<AlbumsPageProps> = ({ onNavigate }) => {
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <button
           type="button"
-          onClick={() => onNavigate('/music')}
+          onClick={() =>
+            window.history.length > 1
+              ? window.history.back()
+              : onNavigate('/profile')
+          }
           aria-label="Back"
           className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low cursor-pointer"
         >

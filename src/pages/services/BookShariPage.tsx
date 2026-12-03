@@ -53,7 +53,11 @@ export const BookShariPage: React.FC<BookShariPageProps> = ({
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <button
           type="button"
-          onClick={() => onNavigate('/artist')}
+          onClick={() =>
+            window.history.length > 1
+              ? window.history.back()
+              : onNavigate('/profile')
+          }
           aria-label="Back"
           className="w-10 h-10 rounded-full bg-surface-container shadow-sm flex items-center justify-center text-on-surface cursor-pointer"
         >

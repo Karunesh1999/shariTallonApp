@@ -15,28 +15,18 @@ export const ArtistProfilePage: React.FC<ArtistProfilePageProps> = ({
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <button
           type="button"
-          onClick={() => onNavigate('/music')}
+          onClick={() =>
+            window.history.length > 1
+              ? window.history.back()
+              : onNavigate('/profile')
+          }
           aria-label="Back"
           className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low cursor-pointer"
         >
           <MaterialIcon name="arrow_back" className="text-[22px]" />
         </button>
         <span className="font-label text-label-md text-on-surface-variant">Artist</span>
-        <button
-          type="button"
-          aria-label="Share artist"
-          onClick={() => {
-            if (navigator.share) {
-              void navigator.share({
-                title: 'Shari Tallon Music',
-                url: 'https://sharitallonmusic.com',
-              })
-            }
-          }}
-          className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface cursor-pointer"
-        >
-          <MaterialIcon name="ios_share" className="text-[20px]" />
-        </button>
+        <span className="w-10 h-10" />
       </header>
 
       <main className="flex flex-col gap-section px-page-margin">
