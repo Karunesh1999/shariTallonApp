@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import type { NavigateFn } from '../../types'
-import { KIDS_IMAGES, OFFICIAL_BOOKING_LINKS } from '../../data/kidsData'
+import { KIDS_IMAGES } from '../../data/kidsData'
 import { KidsHeader } from '../../components/kids/KidsHeader'
 import { KidsBottomNavigation } from '../../components/kids/KidsBottomNavigation'
 import { MaterialIcon } from '../../components/ui/MaterialIcon'
+import { DatePicker } from '../../components/ui/DatePicker'
 import {
   Select,
   SelectContent,
@@ -70,9 +71,22 @@ export const KidsBookPage: React.FC<KidsBookPageProps> = ({
   )
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [preferredDate, setPreferredDate] = useState('')
+  const [preferredTime, setPreferredTime] = useState('Morning')
+  const [sessionFormat, setSessionFormat] = useState('In-Person')
   const [message, setMessage] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
+  const [bookings, setBookings] = useState<
+    Array<{
+      id: string
+      interest: string
+      date: string
+      time: string
+      format: string
+      name: string
+    }>
+  >([])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -81,6 +95,17 @@ export const KidsBookPage: React.FC<KidsBookPageProps> = ({
       return
     }
     setError('')
+    setBookings((prev) => [
+      {
+        id: `BK-${Date.now().toString().slice(-4)}`,
+        interest,
+        date: preferredDate || 'Flexible Date',
+        time: preferredTime,
+        format: sessionFormat,
+        name: name.trim(),
+      },
+      ...prev,
+    ])
     setSubmitted(true)
   }
 
@@ -170,30 +195,41 @@ export const KidsBookPage: React.FC<KidsBookPageProps> = ({
         </section>
 
         {submitted ? (
-          <section className="rounded-[22px] bg-white p-6 shadow-[0_8px_28px_-8px_rgba(26,24,34,0.1)] border border-[#F0EAF2] text-center flex flex-col items-center gap-3">
+          <section className="rounded-[22px] bg-white p-5 shadow-[0_8px_28px_-8px_rgba(26,24,34,0.1)] border border-[#F0EAF2] text-center flex flex-col items-center gap-3">
             <span className="w-12 h-12 rounded-full bg-[#FCE7F3] text-[#E11D74] flex items-center justify-center">
-              <MaterialIcon name="check_circle" className="text-[28px]" filled />
+              <MaterialIcon name="event_available" className="text-[28px]" filled />
             </span>
             <h2 className="font-title text-[18px] font-bold text-kids-dark">
-              Enquiry Prepared!
+              Booking Request Ready!
             </h2>
-            <p className="font-body text-[13px] text-[#524E5E]">
-              Thank you, {name}. You can send your {interest} enquiry directly
-              via email or on sharitallonmusic.com.
-            </p>
+            <div className="w-full rounded-[16px] bg-[#FDF7FA] border border-[#F0EAF2] p-3.5 text-left flex flex-col gap-1.5 text-[12px] text-[#524E5E]">
+              <p>
+                <strong className="text-kids-dark">Program:</strong> {interest}
+              </p>
+              <p>
+                <strong className="text-kids-dark">Date &amp; Time:</strong>{' '}
+                {preferredDate || 'Flexible'} · {preferredTime}
+              </p>
+              <p>
+                <strong className="text-kids-dark">Format:</strong> {sessionFormat}
+              </p>
+              <p>
+                <strong className="text-kids-dark">Name:</strong> {name}
+              </p>
+            </div>
             <a
-              href={`mailto:shari.tallon@gmail.com?subject=${encodeURIComponent(`Enquiry: ${interest}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`}
-              className="mt-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-gradient-to-r from-[#FF7A59] via-[#FF477E] to-[#E11D74] text-white font-label text-[13px] font-semibold shadow-[0_8px_20px_-4px_rgba(225,29,116,0.45)]"
+              href={`mailto:shari.tallon@gmail.com?subject=${encodeURIComponent(`Booking Request: ${interest}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nProgram: ${interest}\nFormat: ${sessionFormat}\nPreferred Date: ${preferredDate || 'Flexible'}\nPreferred Time: ${preferredTime}\n\n${message}`)}`}
+              className="mt-1 w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-gradient-to-r from-[#FF7A59] via-[#FF477E] to-[#E11D74] text-white font-label text-[13px] font-semibold shadow-[0_8px_20px_-4px_rgba(225,29,116,0.45)]"
             >
               <MaterialIcon name="mail" className="text-[18px]" />
-              <span>Open Email to Shari</span>
+              <span>Confirm &amp; Send via Email</span>
             </a>
             <button
               type="button"
               onClick={() => setSubmitted(false)}
               className="font-label text-[13px] font-medium text-[#E11D74] cursor-pointer hover:underline pt-1"
             >
-              Edit Enquiry
+              Book Another Program
             </button>
           </section>
         ) : (
@@ -220,6 +256,56 @@ export const KidsBookPage: React.FC<KidsBookPageProps> = ({
                     ))}
                   </SelectContent>
                 </Select>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="flex flex-col gap-1.5">
+                  <span className="font-label text-[12px] font-semibold text-kids-dark">
+                    Preferred Date
+                  </span>
+                  <DatePicker
+                    value={preferredDate}
+                    onChange={setPreferredDate}
+                    placeholder="Select date"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <span className="font-label text-[12px] font-semibold text-kids-dark">
+                    Preferred Time
+                  </span>
+                  <Select value={preferredTime} onValueChange={setPreferredTime}>
+                    <SelectTrigger aria-label="Preferred Time">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Morning">Morning</SelectItem>
+                      <SelectItem value="Afternoon">Afternoon</SelectItem>
+                      <SelectItem value="Evening">Evening</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-[12px] font-semibold text-kids-dark">
+                  Session Format
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  {(['In-Person', 'Online (Zoom)'] as const).map((fmt) => (
+                    <button
+                      key={fmt}
+                      type="button"
+                      onClick={() => setSessionFormat(fmt)}
+                      className={`py-2 px-3 rounded-[14px] font-label text-[12px] font-semibold cursor-pointer transition-all ${
+                        sessionFormat === fmt
+                          ? 'bg-kids-dark text-white'
+                          : 'bg-[#FDF7FA] text-kids-dark border border-[#E7DDE9]'
+                      }`}
+                    >
+                      {fmt}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <label className="flex flex-col gap-1.5">
@@ -282,44 +368,38 @@ export const KidsBookPage: React.FC<KidsBookPageProps> = ({
                 type="submit"
                 className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF7A59] via-[#FF477E] to-[#E11D74] text-white font-label text-[13px] font-semibold inline-flex items-center gap-1.5 shadow-[0_8px_20px_-4px_rgba(225,29,116,0.45)] cursor-pointer shrink-0"
               >
-                <span>Contact Shari</span>
+                <span>Book Now</span>
                 <MaterialIcon name="arrow_forward" className="text-[16px]" />
               </button>
             </div>
           </form>
         )}
 
-        {/* Official Website Links */}
-        <section className="rounded-[22px] bg-white p-4 shadow-[0_6px_20px_-6px_rgba(26,24,34,0.08)] border border-[#F0EAF2] flex flex-col gap-2">
-          <h2 className="font-title text-[14px] font-semibold text-kids-dark">
-            Official Booking &amp; Registration Links
-          </h2>
-          <a
-            href={OFFICIAL_BOOKING_LINKS.contact}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-body text-[13px] text-[#E11D74] hover:underline flex items-center justify-between py-1"
-          >
-            <span>Official Contact Page (sharitallonmusic.com)</span>
-            <MaterialIcon name="open_in_new" className="text-[16px]" />
-          </a>
-          <a
-            href={OFFICIAL_BOOKING_LINKS.community}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-body text-[13px] text-[#E11D74] hover:underline flex items-center justify-between py-1"
-          >
-            <span>Community Center Schedules &amp; Info</span>
-            <MaterialIcon name="open_in_new" className="text-[16px]" />
-          </a>
-          <a
-            href={OFFICIAL_BOOKING_LINKS.email}
-            className="font-body text-[13px] text-[#E11D74] hover:underline flex items-center justify-between py-1"
-          >
-            <span>Email: shari.tallon@gmail.com</span>
-            <MaterialIcon name="mail" className="text-[16px]" />
-          </a>
-        </section>
+        {bookings.length > 0 && (
+          <section className="rounded-[22px] bg-white p-4 shadow-[0_6px_20px_-6px_rgba(26,24,34,0.08)] border border-[#F0EAF2] flex flex-col gap-2.5">
+            <h2 className="font-title text-[14px] font-bold text-kids-dark">
+              Your Booking Requests ({bookings.length})
+            </h2>
+            {bookings.map((bk) => (
+              <div
+                key={bk.id}
+                className="rounded-[14px] bg-[#FDF7FA] border border-[#F0EAF2] p-3 flex items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <p className="font-title text-[13px] font-semibold text-kids-dark truncate">
+                    {bk.interest}
+                  </p>
+                  <p className="font-body text-[11px] text-[#6B6678] truncate">
+                    {bk.date} · {bk.time} · {bk.format}
+                  </p>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-[#FCE7F3] text-[#E11D74] font-label text-[10px] font-semibold shrink-0">
+                  {bk.id}
+                </span>
+              </div>
+            ))}
+          </section>
+        )}
       </main>
 
       <KidsBottomNavigation currentRoute="/kids/book" onNavigate={onNavigate} />

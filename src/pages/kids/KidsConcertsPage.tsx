@@ -258,12 +258,12 @@ export const KidsConcertsPage: React.FC<KidsConcertsPageProps> = ({
               setSelectedId(concert.id)
               setActiveTab('overview')
             }}
-            className="relative h-[220px] rounded-[24px] overflow-hidden shadow-[0_12px_28px_-10px_rgba(26,24,34,0.22)] cursor-pointer group"
+            className="relative h-[220px] rounded-[24px] overflow-hidden bg-kids-dark shadow-[0_12px_28px_-10px_rgba(26,24,34,0.22)] cursor-pointer group"
           >
             <img
               src={concert.image}
               alt={concert.imageAlt}
-              className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+              className="w-full h-full object-cover object-top scale-[1.05] group-hover:scale-[1.08] transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1A1822]/90 via-[#1A1822]/30 to-transparent" />
 
