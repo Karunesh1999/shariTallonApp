@@ -375,24 +375,24 @@ export const KidsHomePage: React.FC<KidsHomePageProps> = ({ onNavigate }) => {
             </div>
 
             {/* Bottom Content & CTA Pill */}
-            <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <h2 className="font-title text-[20px] font-bold text-white leading-tight line-clamp-2">
-                  {upcomingConcert.title}
-                </h2>
-                <p className="font-body text-[12px] text-white/85 flex items-center gap-1 mt-1 truncate">
-                  <MaterialIcon name="event" className="text-[13px]" />
-                  <span>
+            <div className="absolute bottom-3.5 left-4 right-4 flex flex-col gap-2">
+              <h2 className="font-title text-[18px] font-bold text-white leading-snug">
+                {upcomingConcert.title}
+              </h2>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-body text-[12px] text-white/90 flex items-center gap-1.5 min-w-0">
+                  <MaterialIcon name="event" className="text-[15px] shrink-0" />
+                  <span className="truncate">
                     {upcomingConcert.dateLabel || 'Family & Festival Concerts'}
                   </span>
                 </p>
-              </div>
-              <span className="inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-white text-kids-dark font-label text-[12px] font-semibold shadow-md shrink-0">
-                <span>Explore</span>
-                <span className="w-6 h-6 rounded-full bg-gradient-to-r from-[#FF7A59] to-[#E11D74] text-white flex items-center justify-center">
-                  <MaterialIcon name="arrow_forward" className="text-[14px]" />
+                <span className="inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-white text-kids-dark font-label text-[12px] font-semibold shadow-md shrink-0">
+                  <span>Explore</span>
+                  <span className="w-6 h-6 rounded-full bg-gradient-to-r from-[#FF7A59] to-[#E11D74] text-white flex items-center justify-center">
+                    <MaterialIcon name="arrow_forward" className="text-[14px]" />
+                  </span>
                 </span>
-              </span>
+              </div>
             </div>
           </section>
         )}
@@ -467,7 +467,7 @@ export const KidsHomePage: React.FC<KidsHomePageProps> = ({ onNavigate }) => {
                     <img
                       src={video.thumbnail}
                       alt={video.title}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-center scale-[1.35]"
                     />
                     <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
                       <span className="w-9 h-9 rounded-full bg-gradient-to-r from-[#FF7A59] to-[#E11D74] text-white flex items-center justify-center shadow-md">

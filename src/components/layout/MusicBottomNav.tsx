@@ -16,11 +16,27 @@ const MUSIC_NAV_ITEMS: Array<{ route: AppRoute; label: string; icon: string }> =
   { route: '/profile', label: 'Profile', icon: 'person' },
 ]
 
+const MUSIC_PARENT_TAB_MAP: Partial<Record<AppRoute, AppRoute>> = {
+  '/music': '/music',
+  '/radio': '/music',
+  '/albums': '/music',
+  '/album': '/music',
+  '/trending': '/trending',
+  '/playlists': '/playlists',
+  '/profile': '/profile',
+  '/artist': '/profile',
+  '/concerts': '/profile',
+  '/book': '/profile',
+  '/lessons': '/profile',
+}
+
 export const MusicBottomNav: React.FC<MusicBottomNavProps> = ({
   currentRoute,
   onNavigate,
   showMiniPlayer = true,
 }) => {
+  const activeTabRoute = MUSIC_PARENT_TAB_MAP[currentRoute] ?? currentRoute
+
   return (
     <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] sm:max-w-[480px] z-30 flex flex-col">
       {showMiniPlayer && <MiniPlayer onNavigate={onNavigate} />}
@@ -29,7 +45,7 @@ export const MusicBottomNav: React.FC<MusicBottomNavProps> = ({
         className="bg-surface-container border-t border-outline-variant/30 px-gutter-lg pt-gutter-sm pb-[max(10px,env(safe-area-inset-bottom))] grid grid-cols-4 items-center"
       >
         {MUSIC_NAV_ITEMS.map((item) => {
-          const isActive = currentRoute === item.route
+          const isActive = activeTabRoute === item.route
           return (
             <button
               key={item.route}

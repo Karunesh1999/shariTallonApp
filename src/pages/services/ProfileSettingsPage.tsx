@@ -9,7 +9,8 @@ interface ProfileSettingsPageProps {
 
 const SETTINGS_LINKS = [
   { route: '/choose' as const, icon: 'swap_horiz', label: 'Switch Experience' },
-  { route: '/kids/educators' as const, icon: 'menu_book', label: 'Parents & Educators' },
+  { route: '/artist' as const, icon: 'person', label: 'About Shari' },
+  { route: '/albums' as const, icon: 'album', label: 'Albums & Releases' },
   { route: '/concerts' as const, icon: 'event', label: 'Concerts & Events' },
   { route: '/lessons' as const, icon: 'school', label: 'Music Lessons' },
   { route: '/book' as const, icon: 'mail', label: 'Book Shari / Contact' },
@@ -22,13 +23,6 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({
     <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-36">
       <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
         <h1 className="font-headline text-headline-lg text-on-surface">Profile</h1>
-        <button
-          type="button"
-          onClick={() => onNavigate('/artist')}
-          className="font-label text-label-md text-primary cursor-pointer hover:underline"
-        >
-          About Shari
-        </button>
       </header>
 
       <main className="flex flex-col gap-section px-page-margin">

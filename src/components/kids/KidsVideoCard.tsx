@@ -27,7 +27,7 @@ export const KidsVideoCard: React.FC<KidsVideoCardProps> = ({
         <img
           src={video.thumbnail}
           alt={video.title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-center scale-[1.35]"
           loading="lazy"
         />
         <span className="absolute inset-0 bg-black/25 flex items-center justify-center">

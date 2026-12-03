@@ -11,6 +11,9 @@ export interface AppContextValue {
   likedKidsSongIds: string[]
   playlists: PlaylistItem[]
   sleepTimerMin: number | null
+  isShuffle: boolean
+  isRepeat: boolean
+  playbackError: string | null
   playTrack: (track: TrackItem) => void
   togglePlayPause: () => void
   nextTrack: () => void
@@ -21,6 +24,8 @@ export interface AppContextValue {
   setRadioChannelId: (id: string) => void
   setIsRadioActive: (active: boolean) => void
   setSleepTimerMin: (min: number | null) => void
+  toggleShuffle: () => void
+  toggleRepeat: () => void
   addPlaylist: (title: string) => void
 }
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { NavigateFn } from '../../types'
-import { RADIO_CHANNELS } from '../../data/musicData'
+import { ALL_TRACKS, RADIO_CHANNELS } from '../../data/musicData'
 import { useAppState } from '../../context/useAppState'
 import { MaterialIcon } from '../../components/ui/MaterialIcon'
 
@@ -10,17 +10,25 @@ interface RadioPlayerPageProps {
 
 export const RadioPlayerPage: React.FC<RadioPlayerPageProps> = ({ onNavigate }) => {
   const {
+    currentTrack,
     isPlaying,
     togglePlayPause,
+    playTrack,
     radioChannelId,
     setRadioChannelId,
     sleepTimerMin,
     setSleepTimerMin,
+    playbackError,
   } = useAppState()
   const [isFav, setIsFav] = useState(false)
 
-  const currentChannel =
-    RADIO_CHANNELS.find((c) => c.id === radioChannelId) ?? RADIO_CHANNELS[0]
+  const handleSelectChannel = (channel: (typeof RADIO_CHANNELS)[number]) => {
+    setRadioChannelId(channel.id)
+    const targetTrack = ALL_TRACKS.find((t) => t.id === channel.trackId)
+    if (targetTrack) {
+      playTrack(targetTrack)
+    }
+  }
 
   const cycleSleepTimer = () => {
     const steps = [null, 15, 30, 60]
@@ -40,7 +48,7 @@ export const RadioPlayerPage: React.FC<RadioPlayerPageProps> = ({ onNavigate }) 
           <MaterialIcon name="arrow_back" className="text-[22px]" />
         </button>
         <span className="font-label text-label-md text-primary uppercase tracking-wider">
-          24/7 Radio
+          Curated Radio
         </span>
         <button
           type="button"
@@ -60,23 +68,39 @@ export const RadioPlayerPage: React.FC<RadioPlayerPageProps> = ({ onNavigate }) 
       </header>
 
       <main className="flex flex-col gap-section my-auto py-gutter-lg">
-        {/* Live Radio Hero Card */}
+        {/* Curated Original Music Radio Card */}
         <section className="rounded-xl bg-gradient-to-br from-primary-deep to-primary text-on-primary p-section shadow-md flex flex-col items-center text-center gap-gutter-lg">
           <span className="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-primary font-label text-label-sm">
-            ON AIR
+            CURATED STREAM
           </span>
 
-          <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-surface-container/20 flex items-center justify-center">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
-              <MaterialIcon name="radio" className="text-[42px] sm:text-[52px]" />
-            </div>
+          <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-surface-container/20 flex items-center justify-center overflow-hidden p-2">
+            {currentTrack.coverImage ? (
+              <img
+                src={currentTrack.coverImage}
+                alt={currentTrack.title}
+                className="w-full h-full rounded-full object-cover shadow-sm"
+              />
+            ) : (
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
+                <MaterialIcon name="radio" className="text-[42px] sm:text-[52px]" />
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col gap-gutter-xs">
-            <h1 className="font-headline text-headline-lg">Shari Tallon Sanctuary</h1>
+            <h1 className="font-headline text-headline-lg">Shari Tallon Originals</h1>
             <p className="font-body text-body-md opacity-90">
-              Now Playing: {currentChannel.nowPlaying}
+              Now Playing: {currentTrack.title}
             </p>
+            <p className="font-body text-body-sm opacity-75">
+              Curated playlist rotation · Live 24/7 broadcast requires an external stream URL
+            </p>
+            {playbackError && (
+              <p role="alert" className="font-body text-body-sm text-warm-pink">
+                {playbackError}
+              </p>
+            )}
             {sleepTimerMin && (
               <span className="font-label text-label-sm text-kids-yellow">
                 Sleep timer: {sleepTimerMin} min
@@ -134,7 +158,7 @@ export const RadioPlayerPage: React.FC<RadioPlayerPageProps> = ({ onNavigate }) 
                 <button
                   key={channel.id}
                   type="button"
-                  onClick={() => setRadioChannelId(channel.id)}
+                  onClick={() => handleSelectChannel(channel)}
                   className={`rounded-xl ${channel.bgClass} p-gutter-lg flex flex-col gap-gutter-xs text-left cursor-pointer transition-all ${
                     active ? 'ring-2 ring-primary shadow-sm' : 'opacity-85 hover:opacity-100'
                   }`}

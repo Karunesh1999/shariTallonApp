@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import type { NavigateFn } from '../../types'
 import { useAppState } from '../../context/useAppState'
 import { MaterialIcon } from '../../components/ui/MaterialIcon'
@@ -26,10 +26,12 @@ export const NowPlayingPage: React.FC<NowPlayingPageProps> = ({ onNavigate }) =>
     toggleLikeTrack,
     sleepTimerMin,
     setSleepTimerMin,
+    isShuffle,
+    isRepeat,
+    toggleShuffle,
+    toggleRepeat,
+    playbackError,
   } = useAppState()
-
-  const [isShuffle, setIsShuffle] = useState(false)
-  const [isRepeat, setIsRepeat] = useState(false)
 
   const isLiked = likedTrackIds.includes(currentTrack.id)
   const remainingSec = Math.max(0, currentTrack.durationSec - progressSec)
@@ -85,6 +87,11 @@ export const NowPlayingPage: React.FC<NowPlayingPageProps> = ({ onNavigate }) =>
           <p className="font-body text-body-md text-on-primary/90">
             {currentTrack.artist}
           </p>
+          {playbackError && (
+            <p role="alert" className="font-body text-body-sm text-warm-pink">
+              {playbackError}
+            </p>
+          )}
         </div>
 
         {/* Scrubber */}
@@ -119,7 +126,7 @@ export const NowPlayingPage: React.FC<NowPlayingPageProps> = ({ onNavigate }) =>
         <div className="flex items-center justify-between w-full px-gutter-sm">
           <button
             type="button"
-            onClick={() => setIsShuffle((prev) => !prev)}
+            onClick={toggleShuffle}
             aria-label="Shuffle"
             className={`w-10 h-10 rounded-full flex items-center justify-center cursor-pointer ${
               isShuffle ? 'text-kids-yellow' : 'text-on-primary/70'
@@ -157,7 +164,7 @@ export const NowPlayingPage: React.FC<NowPlayingPageProps> = ({ onNavigate }) =>
           </button>
           <button
             type="button"
-            onClick={() => setIsRepeat((prev) => !prev)}
+            onClick={toggleRepeat}
             aria-label="Repeat"
             className={`w-10 h-10 rounded-full flex items-center justify-center cursor-pointer ${
               isRepeat ? 'text-kids-yellow' : 'text-on-primary/70'

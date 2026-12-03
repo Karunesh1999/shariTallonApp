@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import type { NavigateFn } from '../../types'
+import { ALL_TRACKS } from '../../data/musicData'
 import { useAppState } from '../../context/useAppState'
 import { MaterialIcon } from '../../components/ui/MaterialIcon'
 import { MusicBottomNav } from '../../components/layout/MusicBottomNav'
@@ -9,7 +10,7 @@ interface PlaylistsPageProps {
 }
 
 export const PlaylistsPage: React.FC<PlaylistsPageProps> = ({ onNavigate }) => {
-  const { likedTrackIds, playlists, addPlaylist } = useAppState()
+  const { likedTrackIds, playlists, addPlaylist, playTrack } = useAppState()
   const [showNewInput, setShowNewInput] = useState(false)
   const [newName, setNewName] = useState('')
 
@@ -87,7 +88,17 @@ export const PlaylistsPage: React.FC<PlaylistsPageProps> = ({ onNavigate }) => {
               <button
                 key={pl.id}
                 type="button"
-                onClick={() => onNavigate('/album', { albumId: 'quiet-horizons' })}
+                onClick={() => {
+                  const firstTrack = ALL_TRACKS.find((t) =>
+                    pl.trackIds.includes(t.id),
+                  )
+                  if (firstTrack) {
+                    playTrack(firstTrack)
+                    onNavigate('/now-playing')
+                  } else {
+                    onNavigate('/trending')
+                  }
+                }}
                 className="rounded-xl bg-surface-container p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md text-left cursor-pointer hover:opacity-95"
               >
                 <div className="flex items-center gap-gutter-md">

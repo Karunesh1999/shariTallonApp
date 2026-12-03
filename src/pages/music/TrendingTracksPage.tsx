@@ -32,19 +32,10 @@ export const TrendingTracksPage: React.FC<TrendingTracksPageProps> = ({
 
   return (
     <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-36">
-      <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
-        <button
-          type="button"
-          onClick={() => onNavigate('/music')}
-          aria-label="Back"
-          className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low cursor-pointer"
-        >
-          <MaterialIcon name="arrow_back" className="text-[22px]" />
-        </button>
+      <header className="flex items-center justify-center px-page-margin pt-gutter-lg pb-gutter-md">
         <h1 className="font-headline text-headline-md text-on-surface">
           Trending Tracks
         </h1>
-        <span className="w-10 h-10" />
       </header>
 
       <main className="flex flex-col gap-gutter-lg px-page-margin">

@@ -19,6 +19,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   ])
   const [playlists, setPlaylists] = useState<PlaylistItem[]>(DEFAULT_PLAYLISTS)
   const [sleepTimerMin, setSleepTimerMin] = useState<number | null>(null)
+  const [isShuffle, setIsShuffle] = useState<boolean>(false)
+  const [isRepeat, setIsRepeat] = useState<boolean>(false)
+  const [playbackError, setPlaybackError] = useState<string | null>(null)
 
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
@@ -28,38 +31,88 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (isPlaying) {
       void audio.play().catch(() => {
         setIsPlaying(false)
+        setPlaybackError('Audio playback could not start. Tap play again.')
       })
     } else {
       audio.pause()
     }
   }, [isPlaying, currentTrack.audioUrl])
 
+  // Real sleep timer countdown
+  useEffect(() => {
+    if (!sleepTimerMin) return
+    const timer = window.setTimeout(() => {
+      setIsPlaying(false)
+      setSleepTimerMin(null)
+    }, sleepTimerMin * 60_000)
+    return () => window.clearTimeout(timer)
+  }, [sleepTimerMin])
+
   const playTrack = useCallback((track: TrackItem) => {
     setCurrentTrack(track)
     setProgressSec(0)
+    setPlaybackError(null)
     setIsPlaying(true)
     setIsRadioActive(false)
   }, [])
 
   const togglePlayPause = useCallback(() => {
+    setPlaybackError(null)
     setIsPlaying((prev) => !prev)
   }, [])
 
   const nextTrack = useCallback(() => {
+    setPlaybackError(null)
+    if (isShuffle && ALL_TRACKS.length > 1) {
+      const others = ALL_TRACKS.filter((t) => t.id !== currentTrack.id)
+      const randomTrack = others[Math.floor(Math.random() * others.length)]
+      setCurrentTrack(randomTrack)
+      setProgressSec(0)
+      setIsPlaying(true)
+      return
+    }
     const idx = ALL_TRACKS.findIndex((t) => t.id === currentTrack.id)
     const next = ALL_TRACKS[(idx + 1) % ALL_TRACKS.length]
     setCurrentTrack(next)
     setProgressSec(0)
     setIsPlaying(true)
-  }, [currentTrack.id])
+  }, [currentTrack.id, isShuffle])
 
   const prevTrack = useCallback(() => {
+    setPlaybackError(null)
     const idx = ALL_TRACKS.findIndex((t) => t.id === currentTrack.id)
     const prev = ALL_TRACKS[(idx - 1 + ALL_TRACKS.length) % ALL_TRACKS.length]
     setCurrentTrack(prev)
     setProgressSec(0)
     setIsPlaying(true)
   }, [currentTrack.id])
+
+  const handleEnded = useCallback(() => {
+    if (isRepeat && audioRef.current) {
+      audioRef.current.currentTime = 0
+      setProgressSec(0)
+      void audioRef.current.play().catch(() => setIsPlaying(false))
+      return
+    }
+    nextTrack()
+  }, [isRepeat, nextTrack])
+
+  // Lock-screen / Media Session API integration
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: currentTrack.title,
+      artist: currentTrack.artist,
+      album: 'Shari Tallon Music',
+      artwork: currentTrack.coverImage
+        ? [{ src: currentTrack.coverImage, sizes: '512x512', type: 'image/jpeg' }]
+        : [],
+    })
+    navigator.mediaSession.setActionHandler('play', () => setIsPlaying(true))
+    navigator.mediaSession.setActionHandler('pause', () => setIsPlaying(false))
+    navigator.mediaSession.setActionHandler('nexttrack', nextTrack)
+    navigator.mediaSession.setActionHandler('previoustrack', prevTrack)
+  }, [currentTrack, nextTrack, prevTrack])
 
   const seekTo = useCallback(
     (sec: number) => {
@@ -87,6 +140,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         : [...prev, songId],
     )
   }, [])
+
+  const toggleShuffle = useCallback(() => setIsShuffle((prev) => !prev), [])
+  const toggleRepeat = useCallback(() => setIsRepeat((prev) => !prev), [])
 
   const addPlaylist = useCallback((title: string) => {
     const trimmed = title.trim()
@@ -117,6 +173,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         likedKidsSongIds,
         playlists,
         sleepTimerMin,
+        isShuffle,
+        isRepeat,
+        playbackError,
         playTrack,
         togglePlayPause,
         nextTrack,
@@ -127,16 +186,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setRadioChannelId,
         setIsRadioActive,
         setSleepTimerMin,
+        toggleShuffle,
+        toggleRepeat,
         addPlaylist,
       }}
     >
       <audio
         ref={audioRef}
         src={currentTrack.audioUrl}
+        onPlay={() => setPlaybackError(null)}
         onTimeUpdate={(e) =>
           setProgressSec(Math.floor(e.currentTarget.currentTime))
         }
-        onEnded={nextTrack}
+        onEnded={handleEnded}
+        onError={() => {
+          setIsPlaying(false)
+          setPlaybackError('Audio stream unavailable for this track.')
+        }}
         preload="metadata"
       />
       {children}

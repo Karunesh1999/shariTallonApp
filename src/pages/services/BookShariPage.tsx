@@ -72,18 +72,32 @@ export const BookShariPage: React.FC<BookShariPageProps> = ({
               <MaterialIcon name="check_circle" className="text-[36px]" filled />
             </div>
             <h2 className="font-headline text-headline-md text-on-surface">
-              Request Sent!
+              Enquiry Prepared!
             </h2>
             <p className="font-body text-body-md text-on-surface-variant">
-              Thank you, {fullName}. Shari Tallon will reply to {email} soon to
-              confirm your {bookingType.toLowerCase()}.
+              Thank you, {fullName}. Tap below to send your {bookingType.toLowerCase()} enquiry directly to Shari Tallon via email or her official website.
             </p>
+            <a
+              href={`mailto:shari.tallon@gmail.com?subject=${encodeURIComponent(`Enquiry: ${bookingType}`)}&body=${encodeURIComponent(`Name: ${fullName}\nEmail: ${email}\nProgram: ${program}\nLocation: ${location}\nPreferred Date: ${preferredDate || 'Flexible'} (${preferredTime})\n\n${notes}`)}`}
+              className="min-h-[44px] px-section rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2"
+            >
+              <MaterialIcon name="mail" className="text-[18px]" />
+              <span>Open Email to Shari</span>
+            </a>
+            <a
+              href="https://sharitallonmusic.com/contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-label text-label-md text-primary hover:underline"
+            >
+              Visit sharitallonmusic.com/contact
+            </a>
             <button
               type="button"
               onClick={() => setSubmitted(false)}
-              className="min-h-[44px] px-section rounded-full bg-primary text-on-primary font-label text-label-lg cursor-pointer"
+              className="font-label text-label-md text-on-surface-variant cursor-pointer hover:underline"
             >
-              Send Another Request
+              Edit Request
             </button>
           </section>
         ) : (

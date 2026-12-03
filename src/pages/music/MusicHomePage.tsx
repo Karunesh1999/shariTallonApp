@@ -10,28 +10,14 @@ interface MusicHomePageProps {
 }
 
 export const MusicHomePage: React.FC<MusicHomePageProps> = ({ onNavigate }) => {
-  const { playTrack } = useAppState()
+  const { currentTrack, playTrack } = useAppState()
 
   const trendingTracks = ALL_TRACKS.slice(0, 3)
   const featuredAlbums = ALBUMS.slice(0, 2)
 
   return (
     <div className="min-h-[100dvh] w-full max-w-[430px] sm:max-w-[480px] overflow-x-hidden mx-auto bg-surface flex flex-col relative pb-36">
-      {/* Top App Header */}
-      <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
-        <span className="w-10 h-10" />
-        <h1 className="font-headline text-headline-md text-on-surface">Home</h1>
-        <button
-          type="button"
-          onClick={() => onNavigate('/profile')}
-          aria-label="Profile and Settings"
-          className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low cursor-pointer"
-        >
-          <MaterialIcon name="notifications" className="text-[22px]" />
-        </button>
-      </header>
-
-      <main className="flex flex-col gap-section px-page-margin">
+      <main className="flex flex-col gap-section px-page-margin pt-gutter-lg">
         {/* 24/7 Radio Player Card */}
         <section>
           <button
@@ -41,14 +27,11 @@ export const MusicHomePage: React.FC<MusicHomePageProps> = ({ onNavigate }) => {
           >
             <div className="flex items-start justify-between gap-gutter-md mb-gutter-md">
               <div className="flex flex-col gap-gutter-xs">
-                <h2 className="font-headline text-headline-md">24/7 Radio Player</h2>
+                <h2 className="font-headline text-headline-md">Original Music Radio</h2>
                 <p className="font-body text-body-sm opacity-90">
-                  Live by Shari Tallon · Rain and Sunshine
+                  Curated by Shari Tallon · {currentTrack.title}
                 </p>
               </div>
-              <span className="px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-primary font-label text-label-sm">
-                LIVE
-              </span>
             </div>
 
             <div className="flex items-center gap-gutter-md">
