@@ -9,7 +9,7 @@ interface ProfileSettingsPageProps {
 
 const SETTINGS_LINKS = [
   { route: '/choose' as const, icon: 'swap_horiz', label: 'Switch Experience' },
-  { route: '/kids/parents' as const, icon: 'shield_person', label: 'Parent Zone' },
+  { route: '/kids/educators' as const, icon: 'menu_book', label: 'Parents & Educators' },
   { route: '/concerts' as const, icon: 'event', label: 'Concerts & Events' },
   { route: '/lessons' as const, icon: 'school', label: 'Music Lessons' },
   { route: '/book' as const, icon: 'mail', label: 'Book Shari / Contact' },

@@ -15,16 +15,17 @@ import { PlaylistsPage } from './pages/music/PlaylistsPage'
 import { ArtistProfilePage } from './pages/music/ArtistProfilePage'
 
 import { KidsHomePage } from './pages/kids/KidsHomePage'
-import { AgeSelectionPage } from './pages/kids/AgeSelectionPage'
-import { InteractiveVideosPage } from './pages/kids/InteractiveVideosPage'
+import { KidsConcertsPage } from './pages/kids/KidsConcertsPage'
+import { KidsVideosPage } from './pages/kids/KidsVideosPage'
 import { KidsSongsPage } from './pages/kids/KidsSongsPage'
-import { SingAlongPage } from './pages/kids/SingAlongPage'
-import { MusicalActivitiesPage } from './pages/kids/MusicalActivitiesPage'
-import { TapRhythmGamePage } from './pages/kids/TapRhythmGamePage'
-import { AnimalSoundQuizPage } from './pages/kids/AnimalSoundQuizPage'
-import { DanceMovementPage } from './pages/kids/DanceMovementPage'
-import { MusicStoriesPage } from './pages/kids/MusicStoriesPage'
-import { ParentZonePage } from './pages/kids/ParentZonePage'
+import { PreschoolMusicPage } from './pages/kids/PreschoolMusicPage'
+import { CommunityProgramsPage } from './pages/kids/CommunityProgramsPage'
+import { MusicalInstrumentsPage } from './pages/kids/MusicalInstrumentsPage'
+import { KidsLessonsPage } from './pages/kids/KidsLessonsPage'
+import { MusicalTheatrePage } from './pages/kids/MusicalTheatrePage'
+import { StudentGalleryPage } from './pages/kids/StudentGalleryPage'
+import { ParentsEducatorsPage } from './pages/kids/ParentsEducatorsPage'
+import { KidsBookPage } from './pages/kids/KidsBookPage'
 
 import { ConcertsEventsPage } from './pages/services/ConcertsEventsPage'
 import { BookShariPage } from './pages/services/BookShariPage'
@@ -43,16 +44,17 @@ const VALID_ROUTES = new Set<AppRoute>([
   '/playlists',
   '/artist',
   '/kids',
-  '/kids/age',
+  '/kids/concerts',
   '/kids/videos',
   '/kids/songs',
-  '/kids/sing-along',
-  '/kids/activities',
-  '/kids/rhythm',
-  '/kids/animals',
-  '/kids/dance',
-  '/kids/stories',
-  '/kids/parents',
+  '/kids/preschool',
+  '/kids/programs',
+  '/kids/instruments',
+  '/kids/lessons',
+  '/kids/theatre',
+  '/kids/gallery',
+  '/kids/educators',
+  '/kids/book',
   '/concerts',
   '/book',
   '/lessons',
@@ -68,7 +70,9 @@ function getRouteFromLocation(): AppRoute {
 export function App() {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(getRouteFromLocation)
   const [selectedAlbumId, setSelectedAlbumId] = useState<string | undefined>(undefined)
-  const [selectedSongId, setSelectedSongId] = useState<string | undefined>(undefined)
+  const [selectedConcertId, setSelectedConcertId] = useState<string | undefined>(undefined)
+  const [selectedVideoId, setSelectedVideoId] = useState<string | undefined>(undefined)
+  const [programInterest, setProgramInterest] = useState<string | undefined>(undefined)
   const [bookingType, setBookingType] = useState<string | undefined>(undefined)
 
   useEffect(() => {
@@ -84,8 +88,10 @@ export function App() {
       if (window.location.pathname !== route) {
         window.history.pushState({}, '', route)
       }
+      setSelectedConcertId(options?.concertId)
+      setSelectedVideoId(options?.videoId)
       if (options?.albumId) setSelectedAlbumId(options.albumId)
-      if (options?.songId) setSelectedSongId(options.songId)
+      if (options?.programInterest) setProgramInterest(options.programInterest)
       if (options?.bookingType) setBookingType(options.bookingType)
 
       setCurrentRoute(route)
@@ -121,35 +127,50 @@ export function App() {
       )}
 
       {currentRoute === '/kids' && <KidsHomePage onNavigate={handleNavigate} />}
-      {currentRoute === '/kids/age' && (
-        <AgeSelectionPage onNavigate={handleNavigate} />
+      {currentRoute === '/kids/concerts' && (
+        <KidsConcertsPage
+          key={selectedConcertId ?? 'list'}
+          onNavigate={handleNavigate}
+          initialConcertId={selectedConcertId}
+        />
       )}
       {currentRoute === '/kids/videos' && (
-        <InteractiveVideosPage onNavigate={handleNavigate} />
+        <KidsVideosPage
+          key={selectedVideoId ?? 'default'}
+          onNavigate={handleNavigate}
+          initialVideoId={selectedVideoId}
+        />
       )}
       {currentRoute === '/kids/songs' && (
         <KidsSongsPage onNavigate={handleNavigate} />
       )}
-      {currentRoute === '/kids/sing-along' && (
-        <SingAlongPage onNavigate={handleNavigate} songId={selectedSongId} />
+      {currentRoute === '/kids/preschool' && (
+        <PreschoolMusicPage onNavigate={handleNavigate} />
       )}
-      {currentRoute === '/kids/activities' && (
-        <MusicalActivitiesPage onNavigate={handleNavigate} />
+      {currentRoute === '/kids/programs' && (
+        <CommunityProgramsPage onNavigate={handleNavigate} />
       )}
-      {currentRoute === '/kids/rhythm' && (
-        <TapRhythmGamePage onNavigate={handleNavigate} />
+      {currentRoute === '/kids/instruments' && (
+        <MusicalInstrumentsPage onNavigate={handleNavigate} />
       )}
-      {currentRoute === '/kids/animals' && (
-        <AnimalSoundQuizPage onNavigate={handleNavigate} />
+      {currentRoute === '/kids/lessons' && (
+        <KidsLessonsPage onNavigate={handleNavigate} />
       )}
-      {currentRoute === '/kids/dance' && (
-        <DanceMovementPage onNavigate={handleNavigate} />
+      {currentRoute === '/kids/theatre' && (
+        <MusicalTheatrePage onNavigate={handleNavigate} />
       )}
-      {currentRoute === '/kids/stories' && (
-        <MusicStoriesPage onNavigate={handleNavigate} />
+      {currentRoute === '/kids/gallery' && (
+        <StudentGalleryPage onNavigate={handleNavigate} />
       )}
-      {currentRoute === '/kids/parents' && (
-        <ParentZonePage onNavigate={handleNavigate} />
+      {currentRoute === '/kids/educators' && (
+        <ParentsEducatorsPage onNavigate={handleNavigate} />
+      )}
+      {currentRoute === '/kids/book' && (
+        <KidsBookPage
+          key={programInterest ?? 'default'}
+          onNavigate={handleNavigate}
+          initialInterest={programInterest}
+        />
       )}
 
       {currentRoute === '/concerts' && (

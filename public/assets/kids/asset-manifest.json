@@ -1,0 +1,322 @@
+[
+  {
+    "destination": "public/assets/kids/concerts/aurora-shari-front.jpg",
+    "publicUrl": "/assets/kids/concerts/aurora-shari-front.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/aurora%20shari%20front%20shot.jpg",
+    "description": "Shari Tallon performing live at Aurora Public Library",
+    "width": 1284,
+    "height": 1668,
+    "bytes": 401121,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/concerts/aurora-audience-bubbles.jpg",
+    "publicUrl": "/assets/kids/concerts/aurora-audience-bubbles.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/aurora%20audience%20bubbles.jpg",
+    "description": "Children and families blowing bubbles at Aurora concert",
+    "width": 1284,
+    "height": 845,
+    "bytes": 193313,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/concerts/aurora-audience.jpg",
+    "publicUrl": "/assets/kids/concerts/aurora-audience.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/aurora%20audience%20good.jpg",
+    "description": "Families enjoying interactive kids concert at Aurora Public Library",
+    "width": 1284,
+    "height": 862,
+    "bytes": 190045,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/concerts/canada-day-belleville.jpg",
+    "publicUrl": "/assets/kids/concerts/canada-day-belleville.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/canada%20day%20belleville%20.jpg",
+    "description": "Canada Day family concert in Belleville",
+    "width": 2560,
+    "height": 1603,
+    "bytes": 531609,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/videos/shari-caricature.jpg",
+    "publicUrl": "/assets/kids/videos/shari-caricature.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/SHARI%20CARCATURE%20HAPPY.jpg",
+    "description": "Shari's World happy caricature artwork",
+    "width": 1160,
+    "height": 1246,
+    "bytes": 363089,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/videos/lets-blow-bubbles-thumb.jpg",
+    "publicUrl": "/assets/kids/videos/lets-blow-bubbles-thumb.jpg",
+    "sourceUrl": "https://i.ytimg.com/vi/MCLv4jk0QUo/hqdefault.jpg",
+    "description": "Let's Blow Bubbles video thumbnail",
+    "width": 480,
+    "height": 360,
+    "bytes": 12390,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/videos/chicken-dance-thumb.jpg",
+    "publicUrl": "/assets/kids/videos/chicken-dance-thumb.jpg",
+    "sourceUrl": "https://i.ytimg.com/vi/INfz6kcHjRM/hqdefault.jpg",
+    "description": "The Chicken Dance video thumbnail",
+    "width": 480,
+    "height": 360,
+    "bytes": 12144,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/songs/aurora-live-thumb.jpg",
+    "publicUrl": "/assets/kids/songs/aurora-live-thumb.jpg",
+    "sourceUrl": "https://i.ytimg.com/vi/i4ObkjSp2Wo/hqdefault.jpg",
+    "description": "Live concert at Aurora Public Library thumbnail",
+    "width": 480,
+    "height": 360,
+    "bytes": 16412,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/songs/butterfly-emblem.jpg",
+    "publicUrl": "/assets/kids/songs/butterfly-emblem.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/Butterfly.jpg",
+    "description": "Shari Tallon Music butterfly emblem",
+    "width": 378,
+    "height": 291,
+    "bytes": 14334,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/preschool/baby-music-scarlett.jpg",
+    "publicUrl": "/assets/kids/preschool/baby-music-scarlett.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/scarlett%20baby.jpg",
+    "description": "Music for babies and toddlers",
+    "width": 1170,
+    "height": 1372,
+    "bytes": 114990,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/preschool/preschool-casa-class.jpg",
+    "publicUrl": "/assets/kids/preschool/preschool-casa-class.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/casa.jpg",
+    "description": "Keyboards for Casa preschool music class",
+    "width": 836,
+    "height": 616,
+    "bytes": 89017,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/preschool/afterschool-music.jpg",
+    "publicUrl": "/assets/kids/preschool/afterschool-music.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/afterschool%202-b4f0ca3.jpg",
+    "description": "After-school music class",
+    "width": 2560,
+    "height": 1920,
+    "bytes": 701304,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/preschool/rhythm-band-kids.png",
+    "publicUrl": "/assets/kids/preschool/rhythm-band-kids.png",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/rhythm%20band%20kids.png",
+    "description": "Preschool rhythm band with percussion instruments",
+    "width": 468,
+    "height": 463,
+    "bytes": 19928,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/programs/stouffville-class-1.jpg",
+    "publicUrl": "/assets/kids/programs/stouffville-class-1.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/stouffville%201.JPG",
+    "description": "Stouffville Leisure Centre music class",
+    "width": 2560,
+    "height": 1920,
+    "bytes": 692939,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/programs/stouffville-class-3.jpg",
+    "publicUrl": "/assets/kids/programs/stouffville-class-3.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/stouffville%203.JPG",
+    "description": "Toddle Tunes and Rainbow Rockers in Stouffville",
+    "width": 2560,
+    "height": 1920,
+    "bytes": 586044,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/programs/markham-angus-glen-1.jpg",
+    "publicUrl": "/assets/kids/programs/markham-angus-glen-1.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/markham%201.JPG",
+    "description": "Angus Glen Community Centre music class in Markham",
+    "width": 2560,
+    "height": 1920,
+    "bytes": 518319,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/programs/markham-angus-glen-2.jpg",
+    "publicUrl": "/assets/kids/programs/markham-angus-glen-2.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/markham%202.JPG",
+    "description": "Group music class at Angus Glen Community Centre",
+    "width": 2560,
+    "height": 1920,
+    "bytes": 555557,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/instruments/bash-ukulele.png",
+    "publicUrl": "/assets/kids/instruments/bash-ukulele.png",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/bash%20ukulele.png",
+    "description": "Child playing ukulele in music class",
+    "width": 532,
+    "height": 591,
+    "bytes": 57351,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/instruments/remi-piano-hand.jpg",
+    "publicUrl": "/assets/kids/instruments/remi-piano-hand.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/Remi%20perfect%20hand%20position.jpg",
+    "description": "Piano hand position and keyboard learning",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 321329,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/instruments/evan-playing.png",
+    "publicUrl": "/assets/kids/instruments/evan-playing.png",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/evan%20playing-84266e7.png",
+    "description": "Young student playing instrument",
+    "width": 1805,
+    "height": 1020,
+    "bytes": 163024,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/lessons/cassandra-piano.jpg",
+    "publicUrl": "/assets/kids/lessons/cassandra-piano.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/cassandra%20side%20good.jpg",
+    "description": "Private piano lesson student",
+    "width": 2288,
+    "height": 1712,
+    "bytes": 293379,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/lessons/daniel-and-shari.jpg",
+    "publicUrl": "/assets/kids/lessons/daniel-and-shari.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/daniel%20and%20shari.jpg",
+    "description": "Shari Tallon teaching music lesson",
+    "width": 1174,
+    "height": 786,
+    "bytes": 150658,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/lessons/music-recital-uxbridge.jpg",
+    "publicUrl": "/assets/kids/lessons/music-recital-uxbridge.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/IMG_0743%202.jpg",
+    "description": "Uxbridge music students recital",
+    "width": 750,
+    "height": 995,
+    "bytes": 79760,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/theatre/dinosaur-cartoon.jpg",
+    "publicUrl": "/assets/kids/theatre/dinosaur-cartoon.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/dinsoaur%20cartoon.JPG",
+    "description": "The Dinosaur Rock musical theatre illustration",
+    "width": 386,
+    "height": 323,
+    "bytes": 25767,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/theatre/dinorock-gims.png",
+    "publicUrl": "/assets/kids/theatre/dinorock-gims.png",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/DINOROCK%20GIMS%201.png",
+    "description": "Dinosaur Rock student performance",
+    "width": 1080,
+    "height": 1080,
+    "bytes": 129471,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/theatre/rock-keeper.jpg",
+    "publicUrl": "/assets/kids/theatre/rock-keeper.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/rock%20keeper%202.JPG",
+    "description": "Dinosaur Rock stage character performance",
+    "width": 1006,
+    "height": 796,
+    "bytes": 134138,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/theatre/nate-and-cast.png",
+    "publicUrl": "/assets/kids/theatre/nate-and-cast.png",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/nate%20and%20cast.png",
+    "description": "Creative Players cast performance",
+    "width": 578,
+    "height": 429,
+    "bytes": 51194,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/students/student-nylah.jpg",
+    "publicUrl": "/assets/kids/students/student-nylah.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/nylah.jpg",
+    "description": "Young music student Nylah",
+    "width": 1804,
+    "height": 1008,
+    "bytes": 122210,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/students/student-nanki.jpg",
+    "publicUrl": "/assets/kids/students/student-nanki.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/nanki.jpg",
+    "description": "Young music student Nanki",
+    "width": 1920,
+    "height": 2560,
+    "bytes": 628272,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/students/student-group.jpg",
+    "publicUrl": "/assets/kids/students/student-group.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/IMG_3080.jpg",
+    "description": "Group music performance by students",
+    "width": 750,
+    "height": 1031,
+    "bytes": 98043,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/educators/speak-and-sing.jpg",
+    "publicUrl": "/assets/kids/educators/speak-and-sing.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/Speak%20and%20Sing%20JPG.jpg",
+    "description": "Preschool music and teacher resources",
+    "width": 2071,
+    "height": 1551,
+    "bytes": 222890,
+    "status": "downloaded"
+  },
+  {
+    "destination": "public/assets/kids/educators/classroom-music.jpg",
+    "publicUrl": "/assets/kids/educators/classroom-music.jpg",
+    "sourceUrl": "https://img1.wsimg.com/isteam/ip/f01c9cb7-7c9e-4665-aca3-ddf5a20836fa/IMG_9377.jpg",
+    "description": "Music in your classroom workshop",
+    "width": 750,
+    "height": 994,
+    "bytes": 108455,
+    "status": "downloaded"
+  }
+]

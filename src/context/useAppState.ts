@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { KidsAgeGroup, PlaylistItem, TrackItem } from '../types'
+import type { PlaylistItem, TrackItem } from '../types'
 
 export interface AppContextValue {
   currentTrack: TrackItem
@@ -8,16 +8,16 @@ export interface AppContextValue {
   isRadioActive: boolean
   radioChannelId: string
   likedTrackIds: string[]
+  likedKidsSongIds: string[]
   playlists: PlaylistItem[]
-  ageGroup: KidsAgeGroup
   sleepTimerMin: number | null
-  setAgeGroup: (age: KidsAgeGroup) => void
   playTrack: (track: TrackItem) => void
   togglePlayPause: () => void
   nextTrack: () => void
   prevTrack: () => void
   seekTo: (sec: number) => void
   toggleLikeTrack: (trackId: string) => void
+  toggleLikeKidsSong: (songId: string) => void
   setRadioChannelId: (id: string) => void
   setIsRadioActive: (active: boolean) => void
   setSleepTimerMin: (min: number | null) => void

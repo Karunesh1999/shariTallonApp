@@ -24,6 +24,8 @@
   --color-outline: #7C757E;
   --color-outline-variant: #CDC4CE;
 
+  --color-kids-bg: #F7FCF8;
+  --color-kids-text: #39343B;
   --color-kids-mint: #C9F1DF;
   --color-on-kids-mint: #12372B;
   --color-kids-yellow: #FFE28A;
@@ -33,7 +35,7 @@
   --color-kids-lavender: #DCCCF7;
   --color-on-kids-lavender: #201536;
   --color-kids-surface: #FFFFFF;
-  --color-on-kids-surface: #1F1A21;
+  --color-on-kids-surface: #39343B;
 
   --color-success: #2A4D40;
   --color-on-success: #FFFFFF;
@@ -57,7 +59,8 @@
 
   --font-display: "Inter", sans-serif;
   --font-headline: "Inter", sans-serif;
-  --font-title: "Inter", sans-serif;
+  --font-title: "Nunito", "Quicksand", sans-serif;
+  --font-kids: "Nunito", "Quicksand", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-label: "Inter", sans-serif;
   --font-mono: "Source Code Pro", monospace;

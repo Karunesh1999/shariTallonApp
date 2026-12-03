@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
-import type { KidsAgeGroup, PlaylistItem, TrackItem } from '../types'
+import type { PlaylistItem, TrackItem } from '../types'
 import { ALL_TRACKS, DEFAULT_PLAYLISTS } from '../data/musicData'
 import { AppContext } from './useAppState'
 
@@ -13,8 +13,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     'rain-and-sunshine',
     'evening-sanctuary',
   ])
+  const [likedKidsSongIds, setLikedKidsSongIds] = useState<string[]>([
+    'bubbles',
+    'empathy-song',
+  ])
   const [playlists, setPlaylists] = useState<PlaylistItem[]>(DEFAULT_PLAYLISTS)
-  const [ageGroup, setAgeGroup] = useState<KidsAgeGroup>('1-3')
   const [sleepTimerMin, setSleepTimerMin] = useState<number | null>(null)
 
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -77,6 +80,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     )
   }, [])
 
+  const toggleLikeKidsSong = useCallback((songId: string) => {
+    setLikedKidsSongIds((prev) =>
+      prev.includes(songId)
+        ? prev.filter((id) => id !== songId)
+        : [...prev, songId],
+    )
+  }, [])
+
   const addPlaylist = useCallback((title: string) => {
     const trimmed = title.trim()
     if (!trimmed) return
@@ -103,16 +114,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isRadioActive,
         radioChannelId,
         likedTrackIds,
+        likedKidsSongIds,
         playlists,
-        ageGroup,
         sleepTimerMin,
-        setAgeGroup,
         playTrack,
         togglePlayPause,
         nextTrack,
         prevTrack,
         seekTo,
         toggleLikeTrack,
+        toggleLikeKidsSong,
         setRadioChannelId,
         setIsRadioActive,
         setSleepTimerMin,

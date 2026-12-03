@@ -10,16 +10,17 @@ export type AppRoute =
   | '/playlists'
   | '/artist'
   | '/kids'
-  | '/kids/age'
+  | '/kids/concerts'
   | '/kids/videos'
   | '/kids/songs'
-  | '/kids/sing-along'
-  | '/kids/activities'
-  | '/kids/rhythm'
-  | '/kids/animals'
-  | '/kids/dance'
-  | '/kids/stories'
-  | '/kids/parents'
+  | '/kids/preschool'
+  | '/kids/programs'
+  | '/kids/instruments'
+  | '/kids/lessons'
+  | '/kids/theatre'
+  | '/kids/gallery'
+  | '/kids/educators'
+  | '/kids/book'
   | '/concerts'
   | '/book'
   | '/lessons'
@@ -29,12 +30,13 @@ export interface NavigateOptions {
   albumId?: string
   trackId?: string
   songId?: string
+  concertId?: string
+  videoId?: string
+  programInterest?: string
   bookingType?: string
 }
 
 export type NavigateFn = (route: AppRoute, options?: NavigateOptions) => void
-
-export type KidsAgeGroup = '1-3' | '3-5' | '6-8'
 
 export interface TrackItem {
   id: string
@@ -77,29 +79,86 @@ export interface PlaylistItem {
   trackIds: string[]
 }
 
-export interface KidsSongItem {
+export interface KidsConcertItem {
   id: string
+  eyebrow: string
   title: string
-  category: 'Sing-Along' | 'Lullabies' | 'Counting' | 'Morning' | 'Animals' | 'Bedtime' | 'Learning'
-  duration: string
-  icon: string
-  bgClass: string
-  textClass: string
-  ageGroups: KidsAgeGroup[]
-  lyrics: string[]
+  dateLabel?: string
+  location?: string
+  summary: string
+  details: string
+  highlights: string[]
+  image: string
+  imageAlt: string
+  videoUrl?: string
+  videoEmbedUrl?: string
 }
 
 export interface KidsVideoItem {
   id: string
   title: string
-  subtitle: string
-  duration: string
-  ageLabel: string
+  category: string
+  description: string
+  thumbnail: string
+  videoUrl: string
+  embedUrl: string
+  youtubeUrl: string
+}
+
+export interface KidsSongItem {
+  id: string
+  title: string
+  category: string
+  description: string
+  artwork: string
+  videoId?: string
+  youtubeUrl?: string
+  audioUrl?: string
+}
+
+export interface KidsProgramItem {
+  id: string
+  title: string
+  ageGroup: string
+  location: string
+  schedule?: string
+  registrationNote?: string
+  activities: string[]
+  instruments: string[]
+  image: string
   bgClass: string
   textClass: string
-  coverImage?: string
+}
+
+export interface KidsInstrumentItem {
+  id: string
+  name: string
+  category: string
+  description: string
+  examples?: string[]
+  image: string
+  bgClass: string
+  textClass: string
+}
+
+export interface KidsLessonItem {
+  id: string
+  instrument: string
+  description: string
+  styles?: string[]
+  image: string
+  bgClass: string
+  textClass: string
+}
+
+export interface KidsGalleryItem {
+  id: string
+  title: string
+  category: string
+  caption: string
+  image: string
   videoUrl?: string
-  youtubeUrl?: string
+  videoEmbedUrl?: string
 }
 
 export interface ConcertEventItem {
